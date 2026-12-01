@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="terracotta">
+  <title>مدارسة وحفظ وتفسير سورة الأنبياء — تفسير الإمام القرطبي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (warm parchment plaster) */
+      --background: #f8f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #efe8da;
+      --surface-container-high: #e4dac5;
+
+      /* Ink (deep navy-charcoal & warm slate) */
+      --on-surface: #14213d;
+      --on-surface-variant: #465066;
+
+      /* Borders */
+      --outline: #9c7a38;
+      --outline-variant: #d9cfb8;
+
+      /* Accents (Islamic leafy green, warm gold, deep navy) */
+      --primary: #1b5e43;
+      --on-primary: #ffffff;
+      --primary-container: #e4f1ea;
+      --on-primary-container: #0f3d2b;
+      --secondary: #9c732d;
+      --secondary-container: #f7eedc;
+      --on-secondary-container: #5c4010;
+      --tertiary: #14213d;
+      --tertiary-container: #e5e9f2;
+      --on-tertiary-container: #14213d;
+      --error: #a62b2b;
+      --error-container: #fbeaea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b5e43;
+      --warning: #a66a17;
+      --focus: #1b5e43;
+
+      /* Data series */
+      --data-1: #1b5e43;
+      --data-2: #9c732d;
+      --data-3: #14213d;
+      --data-4: #4d7c6b;
+      --data-context: #9a9181;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Cairo', serif;
+      --font-body: 'Cairo', sans-serif;
+      --font-label: 'Cairo', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Cairo', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(20 33 61 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(20 33 61 / 0.09);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--outline-variant), var(--secondary), var(--outline-variant));
+      --hero-gradient: linear-gradient(135deg, var(--tertiary) 0%, var(--primary) 100%);
+      --gold-sheen: linear-gradient(135deg, var(--secondary-container) 0%, var(--surface-container-low) 100%);
+
+      /* Type scale (Focused Tool + generous Arabic readability) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.78rem;
+      --quran-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Hero Band */
+    .hero-band {
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: 3px solid var(--secondary);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: rgb(255 255 255 / 0.12);
+      border: 1px solid rgb(255 255 255 / 0.25);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary-container);
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-primary);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--secondary-container);
+      border-bottom: 2px solid var(--secondary);
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--primary-container);
+      font-size: var(--body-size);
+      max-width: 62ch;
+    }
+
+    /* Progress Summary Strip in Hero */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .hero-stat-card {
+      background: rgb(255 255 255 / 0.1);
+      border: 1px solid rgb(255 255 255 / 0.22);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-sm);
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .hero-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--secondary-container);
+      line-height: 1.2;
+      display: block;
+    }
+    .hero-stat-lbl {
+      font-size: var(--label-size);
+      color: var(--primary-container);
+      font-weight: 600;
+    }
+    .progress-bar-wrap {
+      grid-column: 1 / -1;
+      background: rgb(255 255 255 / 0.15);
+      border-radius: var(--rounded-full);
+      height: 10px;
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary-container), var(--secondary));
+      transition: width var(--dur-long) var(--ease-out);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Main Workspace Grid */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Sidebar Navigation (10 Pages + Final Exam) */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-self: start;
+    }
+    .sidebar-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .sidebar-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .page-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .page-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: right;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .page-nav-btn:hover {
+      background: var(--surface-container);
+    }
+    .page-nav-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .page-nav-btn.is-exam {
+      margin-top: var(--space-xs);
+      background: var(--secondary-container);
+      border: 1px solid var(--secondary);
+      color: var(--on-secondary-container);
+      font-weight: 700;
+    }
+    .page-nav-btn.is-exam.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .nav-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-title { font-size: 0.92rem; line-height: 1.3; }
+    .nav-range { font-size: var(--label-size); color: var(--on-surface-variant); }
+    .is-active .nav-range { color: inherit; opacity: 0.85; }
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-family: var(--font-mono);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .nav-badge.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Mobile Page Selector */
+    .mobile-nav-bar {
+      display: none;
+      background: var(--surface-container-low);
+      border-bottom: var(--warm-hairline);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mobile-select-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .mobile-page-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+    }
+
+    /* Main Content Canvas */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Page Header Banner */
+    .stage-header {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .stage-title-group h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--tertiary);
+    }
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .stage-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .stage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container); }
+    .btn-gold {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-gold:hover:not(:disabled) { background: var(--on-secondary-container); }
+    .btn-navy {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-navy:hover:not(:disabled) { background: var(--on-surface); }
+    .btn.is-toggled {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Ornamental Brass Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: var(--space-xs) 0;
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Mushaf / Memorization Box */
+    .mushaf-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      position: relative;
+    }
+    .mushaf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-md);
+    }
+    .mushaf-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mode-pill {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .mode-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mushaf-body {
+      background: var(--gold-sheen);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--quran-size);
+      line-height: 2.25;
+      color: var(--on-surface);
+      text-align: justify;
+    }
+    .basmala-banner {
+      text-align: center;
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .ayah-item {
+      display: inline;
+      transition: opacity var(--dur-short);
+    }
+    .ayah-marker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 6px;
+      margin: 0 4px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+    .ayah-word {
+      display: inline;
+      border-radius: 4px;
+      padding: 0 2px;
+      transition: background-color var(--dur-micro), color var(--dur-micro), filter var(--dur-micro);
+    }
+    .ayah-word.is-hidden {
+      background: var(--surface-container-high);
+      color: transparent;
+      user-select: none;
+      cursor: pointer;
+      border-bottom: 2px dashed var(--outline);
+    }
+    .ayah-word.is-hidden:hover,
+    .ayah-word.is-revealed {
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .ayah-item.is-ayah-hidden .ayah-text-span {
+      background: var(--surface-container-high);
+      color: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-bottom: 2px dashed var(--secondary);
+    }
+    .ayah-item.is-ayah-hidden.is-ayah-revealed .ayah-text-span {
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+    .mem-hint {
+      margin-top: var(--space-sm);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Qurtubi Tafsir 5-Aspect Grid */
+    .tafsir-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tafsir-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tafsir-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-arch);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .tafsir-tab-btn:hover { background: var(--surface-container); }
+    .tafsir-tab-btn.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .tafsir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      grid-column: 1 / -1;
+    }
+    .arch-card.is-gold {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .arch-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .arch-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      color: var(--secondary-container);
+      flex-shrink: 0;
+    }
+    .arch-card.is-featured .arch-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .arch-card.is-gold .arch-badge {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .arch-card h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+    }
+    .arch-card p, .arch-card ul {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+    }
+    .arch-card ul {
+      padding-right: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Quiz Section */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .quiz-header h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--tertiary);
+    }
+    .quiz-score-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+    }
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-item {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .q-type-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-xs);
+    }
+    .q-prompt {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .q-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: right;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro), border-color var(--dur-micro);
+    }
+    .q-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .q-opt-btn.is-correct {
+      background: var(--primary-container);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+    .q-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .fill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .fill-field {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .fill-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .fill-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .q-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .q-feedback.is-visible { display: block; }
+    .q-feedback.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-right: 4px solid var(--positive);
+    }
+    .q-feedback.is-err {
+      background: var(--error-container);
+      color: var(--error);
+      border-right: 4px solid var(--error);
+    }
+    .quiz-footer {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Result / Celebration Banner & Share Card */
+    .result-panel {
+      display: none;
+      margin-top: var(--space-lg);
+      background: var(--gold-sheen);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .result-panel.is-visible {
+      display: block;
+      animation: popIn var(--dur-long) var(--ease-out);
+    }
+    .result-panel.is-mid {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .result-tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      color: var(--secondary-container);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-sm);
+    }
+    .result-score-big {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: var(--space-xs) 0;
+    }
+    .result-msg {
+      max-width: 58ch;
+      margin: 0 auto var(--space-md);
+      color: var(--on-surface);
+    }
+    .share-card-preview {
+      max-width: 520px;
+      margin: var(--space-md) auto;
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-align: right;
+    }
+    .share-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgb(255 255 255 / 0.2);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--secondary-container);
+    }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .inline-toast {
+      margin-top: var(--space-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 1.5em;
+    }
+
+    /* Confetti Canvas */
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Page Stepper Footer */
+    .stepper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Final Exam Matrix */
+    .exam-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      align-items: end;
+    }
+    .exam-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .page-grid { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-nav-bar { display: block; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); }
+      .mushaf-body { padding: var(--space-md); line-height: 2.05; }
+      .hero-band { padding: var(--space-lg) var(--space-md); }
+      .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<header class="hero-band">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        <span>الجامع لأحكام القرآن — الإمام القرطبي</span>
+      </div>
+      <h1 class="hero-title">مدارسة وحفظ وتفسير <em>سورة الأنبياء</em></h1>
+      <p class="hero-sub">منصة تفاعلية شاملة لمدارسة السورة كاملة في 10 صفحات متدرجة: تلاوة وحفظ ذكي، استخلاص المسائل الفقهية واللغوية وأسباب النزول عند القرطبي، وتدريبات متصلة واختبار ختامي شامل.</p>
+    </div>
+    <div class="hero-stats" aria-label="ملخص التقدم">
+      <div class="hero-stat-card">
+        <span class="hero-stat-val" id="stat-pages-done">0 / 10</span>
+        <span class="hero-stat-lbl">صفحات منجزة</span>
+      </div>
+      <div class="hero-stat-card">
+        <span class="hero-stat-val" id="stat-ayahs-mem">0 / 112</span>
+        <span class="hero-stat-lbl">آية محفوظة</span>
+      </div>
+      <div class="hero-stat-card">
+        <span class="hero-stat-val" id="stat-exam-score">—</span>
+        <span class="hero-stat-lbl">الاختبار الشامل</span>
+      </div>
+      <div class="progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-wrap">
+        <div class="progress-bar-fill" id="overall-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav-bar">
+  <label for="mobile-page-select" class="mobile-select-label">انتقل إلى الصفحة أو الاختبار الشامل:</label>
+  <select id="mobile-page-select" class="mobile-page-select" onchange="selectView(this.value)"></select>
+</div>
+
+<div class="page-grid">
+  <aside class="sidebar" aria-label="خطة مدارسة سورة الأنبياء">
+    <div class="sidebar-panel">
+      <div class="sidebar-heading">
+        <span>خريطة السورة (10 صفحات)</span>
+        <span id="sidebar-pct-label" class="nav-badge">0%</span>
+      </div>
+      <nav class="page-nav-list" id="sidebar-nav-list"></nav>
+    </div>
+
+    <div class="sidebar-panel">
+      <div class="sidebar-heading">
+        <span>إدارة التقدم</span>
+      </div>
+      <p style="margin:0 0 var(--space-sm); font-size:0.86rem; color:var(--on-surface-variant);">يُحفظ تقدمك في الحفظ والتدريبات تلقائياً، ويمكنك تصدير ملخص إنجازك أو بدء المدارسة من جديد.</p>
+      <div style="display:flex; flex-direction:column; gap:var(--space-xs);">
+        <button type="button" class="btn btn-secondary" onclick="exportProgressReport()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>تصدير تقرير المدارسة</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>إعادة ضبط التقدم</span>
+        </button>
+      </div>
+      <div id="sidebar-status-msg" class="inline-toast" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <main class="main-stage" id="main-stage"></main>
+</div>
+
+<api-shim></api-shim>
+<script>
+const SURAH_PAGES = [
+  {
+    id: `p1`,
+    num: 1,
+    title: `الصفحة 1: غفلة الناس وحجج التوحيد`,
+    range: `الآيات 1 – 10`,
+    theme: `اقتراب الحساب، حقيقة الوحي وبشرية الرسل، ومكانة القرآن الكريم.`,
+    ayahs: [
+      { n: 1, t: `اقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ وَهُمْ فِي غَفْلَةٍ مُّعْرِضُونَ` },
+      { n: 2, t: `مَا يَأْتِيهِم مِّن ذِكْرٍ مِّن رَّبِّهِم مُّحْدَثٍ إِلَّا اسْتَمَعُوهُ وَهُمْ يَلْعَبُونَ` },
+      { n: 3, t: `لَاهِيَةً قُلُوبُهُمْ ۗ وَأَسَرُّوا النَّجْوَى الَّذِينَ ظَلَمُوا هَلْ هَٰذَا إِلَّا بَشَرٌ مِّثْلُكُمْ ۖ أَفَتَأْتُونَ السِّحْرَ وَأَنتُمْ تُبْصِرُونَ` },
+      { n: 4, t: `قَالَ رَبِّي يَعْلَمُ الْقَوْلَ فِي السَّمَاءِ وَالْأَرْضِ ۖ وَهُوَ السَّمِيعُ الْعَلِيمُ` },
+      { n: 5, t: `بَلْ قَالُوا أَضْغَاثُ أَحْلَامٍ بَلِ افْتَرَاهُ بَلْ هُوَ شَاعِرٌ فَلْيَأْتِنَا بِآيَةٍ كَمَا أُرْسِلَ الْأَوَّلُونَ` },
+      { n: 6, t: `مَا آمَنَتْ قَبْلَهُم مِّن قَرْيَةٍ أَهْلَكْنَاهَا ۖ أَفَهُمْ يُؤْمِنُونَ` },
+      { n: 7, t: `وَمَا أَرْسَلْنَا قَبْلَكَ إِلَّا رِجَالًا نُّوحِي إِلَيْهِمْ ۖ فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ` },
+      { n: 8, t: `وَمَا جَعَلْنَاهُمْ جَسَدًا لَّا يَأْكُلُونَ الطَّعَامَ وَمَا كَانُوا خَالِدِينَ` },
+      { n: 9, t: `ثُمَّ صَدَقْنَاهُمُ الْوَعْدَ فَأَنجَيْنَاهُمْ وَمَن نَّشَاءُ وَأَهْلَكْنَا الْمُسْرِفِينَ` },
+      { n: 10, t: `لَقَدْ أَنزَلْنَا إِلَيْكُمْ كِتَابًا فِيهِ ذِكْرُكُمْ ۖ أَفَلَا تَعْقِلُونَ` }
+    ],
+    tafsir: {
+      overall: `تفتتح سورة الأنبياء بمطلع مهيب يهز القلوب الغافلة: اقترب يوم الحساب والجزاء، ومع ذلك يقابل المعرضون آيات الله المتجددة باللهو واللعب وتكذيب الرسول ببشريته واتهامه بالسحر والشعر والافتراء، فيرد الله عليهم بأن الرسل جميعاً كانوا بشراً يوحى إليهم، وبأن هذا القرآن فيه شرفهم وذكرهم ومجدهم لو كانوا يعقلون.`,
+      fiqh: [
+        `وجوب سؤال أهل العلم والاختصاص عند الجهل: استدل الإمام القرطبي بقوله تعالى «فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ» على مشروعية سؤال العامي للمفتي والعالم، وأن التقليد الجائز إنما يكون بسؤال أهل التثبت والعلم بالكتاب والسنة لا الجهل والهوى.`,
+        `التحذير من الاستهزاء بالوحي أو الانشغال باللعب وقت تلاوته: قرر القرطبي أن الاستماع للقرآن على وجه اللعب واللهو من صفات المعرضين، بخلاف الإنصات الواجب والتدبر.`,
+        `الرسالة في الرجال: استدل الجمهور بالآية السابعة «إِلَّا رِجَالًا نُّوحِي إِلَيْهِمْ» على أن النبوة والرسالة لم تكن في النساء ولا الملائكة من البشر، وناقش القرطبي خلاف العلماء في نبوة مريم وآسية مرجحاً مذهب الجمهور.`
+      ],
+      causes: `روى القرطبي عن عبد الله بن مسعود رضي الله عنه أنه قال: «الكهف ومريم وطه والأنبياء من العتاق الأول، وهن من تلادي» أي من قديم ما نزل وحُفظ في مكة. وذكر أن رجلاً من الصحابة كان يبني جداراً يوم نزول «اقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ» فلما سمعها نفض يده من البنيان وقال: والله لا بنيتُ أبداً وقد اقترب الحساب. كما بيّن أن قولهم «أَضْغَاثُ أَحْلَامٍ» و«شَاعِرٌ» كان تخبطاً من مشركي مكة في تشويه دعوة النبي صلى الله عليه وسلم.`,
+      linguistics: [
+        `«مُّحْدَثٍ»: أي متجدد النزول في الوقت بعد الوقت تنبيهاً للمكلفين، وليس المقصود حدوث ذات كلام الله الأزلي كما نبه القرطبي.`,
+        `«الذِّكْرُ» في قوله «فِيهِ ذِكْرُكُمْ»: ذهب ابن عباس إلى أن معناه شرفكم وصيتكم، وقال الحسن: فيه حديثكم وبيان أمر دينكم ودنياكم.`,
+        `«مِن» في «مِن قَرْيَةٍ»: زائدة لتأكيد النفي والاستغراق، والمعنى: ما آمنت قرية قبلهم من القرى المقترحة للآيات فأُهلكت إلا كذبت.`
+      ],
+      summary: `يرجح الإمام القرطبي أن المراد بأهل الذكر هم علماء أهل الكتاب في سياق الحجة على قريش لأنهم يعلمون أن الرسل السابقين كانوا بشراً، وبعموم اللفظ هم أهل العلم بالقرآن والسنة في كل عصر. كما يؤكد أن الحكمة من تأخير عذاب قريش رغم تكذيبهم كانت لعلم الله أن في أصلابهم من يؤمن.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `فقه واستنباط`,
+        prompt: `استدل الإمام القرطبي بقوله تعالى «فَاسْأَلُوا أَهْلَ الذِّكْرِ» في المسائل الفقهية على:`,
+        options: [
+          `وجوب سؤال العامي للعلماء الثقات عند الجهل`,
+          `تحريم السفر لطلب العلم`,
+          `جواز الاجتهاد بغير علم باللغة`,
+          `تأخير الصلاة عن وقتها للمسافر`
+        ],
+        correct: 0,
+        explain: `أصّل القرطبي بهذه الآية لمسألة التقليد المباح ووجوب رجوع من لا يعلم إلى أهل العلم بالكتاب والسنة.`
+      },
+      {
+        type: `mcq`,
+        tag: `لغة وتفسير`,
+        prompt: `ما المعنى الراجح لقوله تعالى «فِيهِ ذِكْرُكُمْ» عند ابن عباس كما نقله القرطبي؟`,
+        options: [
+          `فيه أسماؤكم مكتوبة بالحرف`,
+          `فيه شرفكم وصيتكم ومكانتكم`,
+          `فيه أخبار الأمم السابقة فقط`,
+          `فيه حساب أعماركم`
+        ],
+        correct: 1,
+        explain: `نقل القرطبي عن ابن عباس أن «ذكركم» أي شرفكم ومجدكم إن آمنتم به وعملتم بأحكامه.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية الكريمة: «وَمَا جَعَلْنَاهُمْ جَسَدًا لَّا يَأْكُلُونَ الطَّعَامَ وَمَا كَانُوا ........»`,
+        answer: `خَالِدِينَ`,
+        acceptable: [`خالدين`, `خَالِدِينَ`],
+        explain: `الآية 8: «وَمَا جَعَلْنَاهُمْ جَسَدًا لَّا يَأْكُلُونَ الطَّعَامَ وَمَا كَانُوا خَالِدِينَ».`
+      }
+    ]
+  },
+  {
+    id: `p2`,
+    num: 2,
+    title: `الصفحة 2: مصارع المكذبين وبراهين الوحدانية`,
+    range: `الآيات 11 – 24`,
+    theme: `هلاك القرى الظالمة، جدية الخلق لا اللهو، وبرهان التمانع على التوحيد.`,
+    ayahs: [
+      { n: 11, t: `وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً وَأَنشَأْنَا بَعْدَهَا قَوْمًا آخَرِينَ` },
+      { n: 12, t: `فَلَمَّا أَحَسُّوا بَأْسَنَا إِذَا هُم مِّنْهَا يَرْكُضُونَ` },
+      { n: 13, t: `لَا تَرْكُضُوا وَارْجِعُوا إِلَىٰ مَا أُتْرِفْتُمْ فِيهِ وَمَسَاكِنِكُمْ لَعَلَّكُمْ تُسْأَلُونَ` },
+      { n: 14, t: `قَالُوا يَا وَيْلَنَا إِنَّا كُنَّا ظَالِمِينَ` },
+      { n: 15, t: `فَمَا زَالَت تِّلْكَ دَعْوَاهُمْ حَتَّىٰ جَعَلْنَاهُمْ حَصِيدًا خَامِدِينَ` },
+      { n: 16, t: `وَمَا خَلَقْنَا السَّمَاءَ وَالْأَرْضَ وَمَا بَيْنَهُمَا لَاعِبِينَ` },
+      { n: 17, t: `لَوْ أَرَدْنَا أَن نَّتَّخِذَ لَهْوًا لَّاتَّخَذْنَاهُ مِن لَّدُنَّا إِن كُنَّا فَاعِلِينَ` },
+      { n: 18, t: `بَلْ نَقْذِفُ بِالْحَقِّ عَلَى الْبَاطِلِ فَيَدْمَغُهُ فَإِذَا هُوَ زَاهِقٌ ۚ وَلَكُمُ الْوَيْلُ مِمَّا تَصِفُونَ` },
+      { n: 19, t: `وَلَهُ مَن فِي السَّمَاوَاتِ وَالْأَرْضِ ۚ وَمَنْ عِندَهُ لَا يَسْتَكْبِرُونَ عَنْ عِبَادَتِهِ وَلَا يَسْتَحْسِرُونَ` },
+      { n: 20, t: `يُسَبِّحُونَ اللَّيْلَ وَالنَّهَارَ لَا يَفْتُرُونَ` },
+      { n: 21, t: `أَمِ اتَّخَذُوا آلِهَةً مِّنَ الْأَرْضِ هُمْ يُنشِرُونَ` },
+      { n: 22, t: `لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا ۚ فَسُبْحَانَ اللَّهِ رَبِّ الْعَرْشِ عَمَّا يَصِفُونَ` },
+      { n: 23, t: `لَا يُسْأَلُ عَمَّا يَفْعَلُ وَهُمْ يُسْأَلُونَ` },
+      { n: 24, t: `أَمِ اتَّخَذُوا مِن دُونِهِ آلِهَةً ۖ قُلْ هَاتُوا بُرْهَانَكُمْ ۖ هَٰذَا ذِكْرُ مَن مَّعِيَ وَذِكْرُ مَن قَبْلِي ۗ بَلْ أَكْثَرُهُمْ لَا يَعْلَمُونَ الْحَقَّ فَهُم مُّعْرِضُونَ` }
+    ],
+    tafsir: {
+      overall: `تستعرض الآيات سنن الله الصارمة في إهلاك القرى الظالمة حين تتعالى على الحق وتغتر بالترف، ثم تقرر حقيقة الخلق الكبرى: أن السماوات والأرض لم تُخلق عبثاً ولا لهواً، بل بالحق الذي يدمغ الباطل، وأن الملائكة يسبحون بلا فتور، ويستحيل عقلاً وجود أكثر من إله وإلا لفسد نظام الكون.`,
+      fiqh: [
+        `دليل التمانع العقلي في العقيدة: قرر القرطبي عند الآية 22 «لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا» أن هذا أصل البرهان العقلي على وحدانية الله؛ إذ لو فرض إلهان لاختلفا في الإرادة والتدبير فينخرم نظام السماوات والأرض.`,
+        `الاستهزاء بالظالمين ومظاهر الترف الفاسد: بيّن أن الترف الزائد الذي يصد عن شكر النعم سبب للهلاك، وأن المسكن والمال لا يغنيان عند نزول البأس.`,
+        `تنزيه الله عن السؤال والاعتراض: قوله «لَا يُسْأَلُ عَمَّا يَفْعَلُ» يوجب على العبد التسليم لحكمة الله وعدله في أقداره وأحكامه، بينما العباد مسؤولون مكلفون.`
+      ],
+      causes: `ذكر المفسرون عند القرطبي أن قوله «لَاعِبِينَ» و«لَّوْ أَرَدْنَا أَن نَّتَّخِذَ لَهْوًا» نزل رداً على المشركين واليهود والنصارى الذين نسبوا إلى الله الولد أو الصاحبة أو العبث. كما أشار في «قَصَمْنَا» إلى قرى كثيرة كقوم حضور باليمن وغيرها ممن بطروا معيشتهم فدهمهم العذاب فحاولوا الهرب ركضاً.`,
+      linguistics: [
+        `«قَصَمْنَا»: القصم هو الكسر البائن، استعير لشدة الإهلاك والاستئصال.`,
+        `«فَيَدْمَغُهُ»: من الدماغ، أي يصيب الحقُ رأسَ الباطل ومقتله فيُهلكه فوراً، وهي استعارة بليغة في قوة الحجة.`,
+        `«لَا يَسْتَحْسِرُونَ»: لا يعيون ولا يتعبون من العبادة والتسبيح، من الحَسَار وهو التعب والكلال.`,
+        `القراءات في «يُنشِرُونَ»: قرأ الجمهور بضم الياء وكسر الشين من «أنشر الله الميت» أي أحياه، وقرأ الحسن بفتح الياء (يَنشُرون) من نشر يحيي.`
+      ],
+      summary: `يؤكد القرطبي أن كلمة «إِلَّا» في «لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ» بمعنى «غير» (صفة لآلهة)، وهو أصح في النحو لأن «آلهة» جمع نكرة، والمقصود نفي الشريك مطلقاً. كما يرجح أن «لَهْوًا» في الآية 17 قد يراد به الزوجة والولد بلغة أهل اليمن أو اللعب والعبث، وكلاهما منزه عنه الباري سبحانه.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `عقيدة ومنطق`,
+        prompt: `بمَ عُرف الاستدلال المستنبط من قوله تعالى «لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا» عند العلماء والقرطبي؟`,
+        options: [
+          `دليل التمانع على وحدانية الله`,
+          `دليل القياس الفقهي`,
+          `دليل الاستصحاب`,
+          `دليل سد الذرائع`
+        ],
+        correct: 0,
+        explain: `سمّاه المتكلمون والمفسرون دليل التمانع؛ لأن تعدد الآلهة يفضي إلى اختلاف الإرادتين وفساد الكون.`
+      },
+      {
+        type: `mcq`,
+        tag: `بلاغة ولغة`,
+        prompt: `ما معنى «فَيَدْمَغُهُ» في قوله تعالى «بَلْ نَقْذِفُ بِالْحَقِّ عَلَى الْبَاطِلِ فَيَدْمَغُهُ»؟`,
+        options: [
+          `يؤخره إلى يوم القيامة`,
+          `يكسر رأسه ويصيب مقتله فيبطله`,
+          `يجعله في كفة الميزان`,
+          `يمهله فترة ثم يغفره`
+        ],
+        correct: 1,
+        explain: `الدمغ هو إصابة الدماغ وكسره، واستُعير لغلبة الحق وبطلان الباطل وزهوقه.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «لَا يُسْأَلُ عَمَّا يَفْعَلُ وَهُمْ ........»`,
+        answer: `يُسْأَلُونَ`,
+        acceptable: [`يسألون`, `يُسْأَلُونَ`, `يسئلون`],
+        explain: `الآية 23: «لَا يُسْأَلُ عَمَّا يَفْعَلُ وَهُمْ يُسْأَلُونَ».`
+      }
+    ]
+  },
+  {
+    id: `p3`,
+    num: 3,
+    title: `الصفحة 3: رسالة الأنبياء وحتمية الموت والابتلاء`,
+    range: `الآيات 25 – 35`,
+    theme: `إجماع الرسل على التوحيد، خلق السماوات والأرض، وسنة الموت والابتلاء.`,
+    ayahs: [
+      { n: 25, t: `وَمَا أَرْسَلْنَا مِن قَبْلِكَ مِن رَّسُولٍ إِلَّا نُوحِي إِلَيْهِ أَنَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدُونِ` },
+      { n: 26, t: `وَقَالُوا اتَّخَذَ الرَّحْمَٰنُ وَلَدًا ۗ سُبْحَانَهُ ۚ بَلْ عِبَادٌ مُّكْرَمُونَ` },
+      { n: 27, t: `لَا يَسْبِقُونَهُ بِالْقَوْلِ وَهُم بِأَمْرِهِ يَعْمَلُونَ` },
+      { n: 28, t: `يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَىٰ وَهُم مِّنْ خَشْيَتِهِ مُشْفِقُونَ` },
+      { n: 29, t: `وَمَن يَقُلْ مِنْهُمْ إِنِّي إِلَٰهٌ مِّن دُونِهِ فَذَٰلِكَ نَجْزِيهِ جَهَنَّمَ ۚ كَذَٰلِكَ نَجْزِي الظَّالِمِينَ` },
+      { n: 30, t: `أَوَلَمْ يَرَ الَّذِينَ كَفَرُوا أَنَّ السَّمَاوَاتِ وَالْأَرْضَ كَانَتَا رَتْقًا فَفَتَقْنَاهُمَا ۖ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ۖ أَفَلَا يُؤْمِنُونَ` },
+      { n: 31, t: `وَجَعَلْنَا فِي الْأَرْضِ رَوَاسِيَ أَن تَمِيدَ بِهِمْ وَجَعَلْنَا فِيهَا فِجَاجًا سُبُلًا لَّعَلَّهُمْ يَهْتَدُونَ` },
+      { n: 32, t: `وَجَعَلْنَا السَّمَاءَ سَقْفًا مَّحْفُوظًا ۖ وَهُمْ عَنْ آيَاتِهَا مُعْرِضُونَ` },
+      { n: 33, t: `وَهُوَ الَّذِي خَلَقَ اللَّيْلَ وَالنَّهَارَ وَالشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ فِي فَلَكٍ يَسْبَحُونَ` },
+      { n: 34, t: `وَمَا جَعَلْنَا لِبَشَرٍ مِّن قَبْلِكَ الْخُلْدَ ۖ أَفَإِن مِّتَّ فَهُمُ الْخَالِدُونَ` },
+      { n: 35, t: `كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً ۖ وَإِلَيْنَا تُرْجَعُونَ` }
+    ],
+    tafsir: {
+      overall: `تؤكد هذه الآيات وحدة دعوة الأنبياء جميعاً في التوحيد، وترد على زعم المشركين أن الملائكة بنات الله، موضحةً أنهم عباد مكرمون لا يشفعون إلا بإذنه. ثم تلفت الأنظار إلى دلائل القدرة في فتق السماوات والأرض، وأهمية الماء للحياة، والجبال الرواسي، وحركة الأفلاك، وتختم بقاعدة كونية كبرى: فناء البشر ودوام الابتلاء بالشر والخير.`,
+      fiqh: [
+        `أدب الدعاء والشفاعة: لا يملك أحد الشفاعة استقلالاً بل هي مقيدة برضا الله وإذنه «وَلَا يَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَىٰ»، وفيه رد على التعلق بغير الله.`,
+        `الابتلاء بالرخاء والشدة: بيّن القرطبي عند الآية 35 «وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً» أن الابتلاء يكون بالنعمة كما يكون بالمصيبة، فالشكر عند الخير والصبر عند الشر هما ميزان النجاح عند الله.`,
+        `نعمة الجبال والطرق والماء: نبه القرطبي إلى ما في تسخير الماء من أصل حياة كل كائن، مما يوجب شكر النعم وحفظ الموارد.`
+      ],
+      causes: `ذكر القرطبي في سبب نزول الآية 34 «وَمَا جَعَلْنَا لِبَشَرٍ مِّن قَبْلِكَ الْخُلْدَ» أن مشركي قريش كانوا يتربصون بمحمد صلى الله عليه وسلم ريب المنون ويقولون: هو شاعر لعلّه يموت كما مات شاعر بني فلان فنتخلص من أمره، فأنزل الله أن الموت سنة ماضية على الأنبياء وغيرهم، وأن الله يتولى حفظ دينه وشرعه بعد نبيه.`,
+      linguistics: [
+        `«رَتْقًا فَفَتَقْنَاهُمَا»: الرتق الالتئام والالتصاق، والفتق الفصل والشق؛ قيل كانتا ملتصقتين ففصلهما الله بالهواء، أو كانت السماء رتقا لا تمطر والأرض رتقا لا تنبت ففتقهما بالمطر والنبات.`,
+        `«أَن تَمِيدَ بِهِمْ»: أي كراهة أن تضطرب وتتحرك بهم، فـ«أن» في موضع نصب على تقدير مضاف (كراهة أن تميد).`,
+        `«كُلٌّ فِي فَلَكٍ يَسْبَحُونَ»: الفلك مجرى الكواكب المستدير، واستعملت واو الجماعة (يسبحون) للشمس والقمر والنجوم على تغليب وصف الجريان السريع كالسباحة.`
+      ],
+      summary: `رجّح القرطبي في تفسير «فَتَقْنَاهُمَا» شمول المعنيين: انفصال السماء والأرض في بدء الخلق، وفتق السماء بالمطر والأرض بالنبات، وكلاهما آية باهرة. وفي «أَفَإِن مِّتَّ» قرر مع الفراء أن الفاء للدلالة على الشرط المقدر وجواب شماتة الكفار: إن متَّ فإنهم ميتون أيضاً فلا شماتة في الموت.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `أسباب النزول`,
+        prompt: `ما سبب نزول قوله تعالى «وَمَا جَعَلْنَا لِبَشَرٍ مِّن قَبْلِكَ الْخُلْدَ» كما ذكر القرطبي؟`,
+        options: [
+          `شماتة المشركين وتربصهم بموت النبي صلى الله عليه وسلم`,
+          `سؤال الصحابة عن عمر نبي الله نوح`,
+          `غزوة بدر الكبرى`,
+          `حوار وفد ثقيف حول تحريم واديهم`
+        ],
+        correct: 0,
+        explain: `نزلت رداً على المشركين الذين قالوا: «شاعر نتربص به ريب المنون»، فبيّن الله أن الموت عام وأن الدين محفوظ.`
+      },
+      {
+        type: `mcq`,
+        tag: `لطائف لغوية`,
+        prompt: `ما المقصود بقوله تعالى «رَوَاسِيَ أَن تَمِيدَ بِهِمْ»؟`,
+        options: [
+          `جبالاً ثابتة لئلا تضطرب الأرض وتتحرك بالناس`,
+          `أنهاراً جارية ليرتوي منها الناس`,
+          `رياحاً شديدة تدفع السحب`,
+          `طرقاً مستوية في الصحراء`
+        ],
+        correct: 0,
+        explain: `«تَمِيدَ» أي تضطرب وتتحرك، والمعنى جعلنا فيها جبالاً رواسي كراهة أن تميد بكم.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ ۗ وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ ........ ۖ وَإِلَيْنَا تُرْجَعُونَ»`,
+        answer: `فِتْنَةً`,
+        acceptable: [`فتنة`, `فِتْنَةً`, `فتنه`],
+        explain: `الآية 35: «وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً».`
+      }
+    ]
+  },
+  {
+    id: `p4`,
+    num: 4,
+    title: `الصفحة 4: استهزاء المعاندين وسرعة الإنسان`,
+    range: `الآيات 36 – 44`,
+    theme: `سخرية الكفار من التوحيد، عجلة طبع الإنسان، وعجز الآلهة عن الحفظ والنصرة.`,
+    ayahs: [
+      { n: 36, t: `وَإِذَا رَآكَ الَّذِينَ كَفَرُوا إِن يَتَّخِذُونَكَ إِلَّا هُزُوًا أَهَٰذَا الَّذِي يَذْكُرُ آلِهَتَكُمْ وَهُم بِذِكْرِ الرَّحْمَٰنِ هُمْ كَافِرُونَ` },
+      { n: 37, t: `خُلِقَ الْإِنسَانُ مِنْ عَجَلٍ ۚ سَأُرِيكُمْ آيَاتِي فَلَا تَسْتَعْجِلُونِ` },
+      { n: 38, t: `وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ` },
+      { n: 39, t: `لَوْ يَعْلَمُ الَّذِينَ كَفَرُوا حِينَ لَا يَكُفُّونَ عَن وُجُوهِهِمُ النَّارَ وَلَا عَن ظُهُورِهِمْ وَلَا هُمْ يُنصَرُونَ` },
+      { n: 40, t: `بَلْ تَأْتِيهِم بَغْتَةً فَتَبْهَتُهُمْ فَلَا يَسْتَطِيعُونَ رَدَّهَا وَلَا هُمْ يُنظَرُونَ` },
+      { n: 41, t: `وَلَقَدِ اسْتُهْزِئَ بِرُسُلٍ مِّن قَبْلِكَ فَحَاقَ بِالَّذِينَ سَخِرُوا مِنْهُم مَّا كَانُوا بِهِ يَسْتَهْزِئُونَ` },
+      { n: 42, t: `قُلْ مَن يَكْلَؤُكُم بِاللَّيْلِ وَالنَّهَارِ مِنَ الرَّحْمَٰنِ ۗ بَلْ هُمْ عَن ذِكْرِ رَبِّهِمْ مُّعْرِضُونَ` },
+      { n: 43, t: `أَمْ لَهُمْ آلِهَةٌ تَمْنَعُهُم مِّن دُونِنَا ۚ لَا يَسْتَطِيعُونَ نَصْرَ أَنفُسِهِمْ وَلَا هُم مِّنَّا يُصْحَبُونَ` },
+      { n: 44, t: `بَلْ مَتَّعْنَا هَٰؤُلَاءِ وَآبَاءَهُمْ حَتَّىٰ طَالَ عَلَيْهِمُ الْعُمُرُ ۗ أَفَلَا يَرَوْنَ أَنَّا نَأْتِي الْأَرْضَ نَنقُصُهَا مِنْ أَطْرَافِهَا ۚ أَفَهُمُ الْغَالِبُونَ` }
+    ],
+    tafsir: {
+      overall: `تصف هذه الآيات حال الكفار حين يسخرون من النبي صلى الله عليه وسلم عند مرورهم به، ويستعجلون العذاب استهزاءً، فترد عليهم الآيات بتهديد شديد من مجيء الساعة بغتة، وتواسي النبي بما لاقاه الرسل قبله، ثم تحاججهم بكمال حفظ الله للعباد ليلاً ونهاراً، وبنقصان ديار الشرك من أطرافها بانتشار الإسلام.`,
+      fiqh: [
+        `تسلية الدعاة والصبر على الأذى: في قوله «وَلَقَدِ اسْتُهْزِئَ بِرُسُلٍ مِّن قَبْلِكَ» أصل في وجوب تسلية المؤمنين والصبر على سخرية أهل الباطل دون يأس.`,
+        `التوكل والحفظ الإلهي: تقرر الآية 42 أن الحافظ الحقيقي للإنسان في نومه ويقظته هو الله وحده، ومنه مشروعية أذكار الصباح والمساء وطلب الكلاءة من الله.`,
+        `الاستدراج بالنعمة وطول العمر: حذّر القرطبي من الاغترار بطول الإمهال وسعة الرزق مع المعصية، فإنه قد يكون استدراجاً لا كرامة.`
+      ],
+      causes: `نقل القرطبي أن المشركين مثل أبي جهل والنضر بن الحارث كانوا إذا رأوا رسول الله صلى الله عليه وسلم تهامسوا ساخرين: أهذا الذي يعيب آلهتكم؟ وكانوا يستعجلون العذاب قائلين: متى هذا الوعد؟ فجاءت الآية تصف طبع الإنسان بالعجلة وأنه خُلق عجولاً، وتنبههم إلى تراجع سلطانهم بنقص الأرض من أطرافها.`,
+      linguistics: [
+        `«خُلِقَ الْإِنسَانُ مِنْ عَجَلٍ»: أسلوب مبالغة يصور شدة تمكن العجلة من طبع الإنسان حتى كأنه خُلق منها، وقيل: هو قلب الكلام أي خُلق العجل من الإنسان.`,
+        `«مَن يَكْلَؤُكُم»: الكلاءة هي الحفظ والحراسة والرعاية التامة.`,
+        `«وَلَا هُم مِّنَّا يُصْحَبُونَ»: أي لا يُجارون ولا يُحفظون ولا يُنصرون من عذابنا، من قول العرب: أصحبك الله أي حفظك وصاحبك بالخير.`
+      ],
+      summary: `عرض القرطبي في قوله «نَنقُصُهَا مِنْ أَطْرَافِهَا» أقوالاً أبرزها: فتح الله على نبيه أرض الكفار وموت علمائهم وأشرافهم وتناقص سلطان الشرك بلداً بعد بلد؛ ورجح أن ذلك دليل ظاهر على غلبة الإسلام وعجز كفار مكة، ولذلك ختمت الآية باستفهام الإنكار «أَفَهُمُ الْغَالِبُونَ» أي بل أنت الغالب يا محمد.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `لغة ومعانٍ`,
+        prompt: `ما معنى قوله تعالى «قُلْ مَن يَكْلَؤُكُم بِاللَّيْلِ وَالنَّهَارِ مِنَ الرَّحْمَٰنِ»؟`,
+        options: [
+          `من يرزقكم الطعام والشراب`,
+          `من يحفظكم ويحرسكم ويرعاكم`,
+          `من يعلمكم القراءة والكتابة`,
+          `من يحكم بينكم في الميراث`
+        ],
+        correct: 1,
+        explain: `الكلاءة في كلام العرب هي الحفظ والحراسة والرعاية.`
+      },
+      {
+        type: `mcq`,
+        tag: `ترجيح القرطبي`,
+        prompt: `إلامَ يرمز استفهام الإنكار «أَفَهُمُ الْغَالِبُونَ» بعد ذكر نقص الأرض من أطرافها؟`,
+        options: [
+          `إلى عجز المشركين وأن الغلبة والظهور للنبي صلى الله عليه وسلم`,
+          `إلى انتصار الروم على الفرس فقط`,
+          `إلى طول أعمار الجاهليين`,
+          `إلى سعة التجارة في مكة`
+        ],
+        correct: 0,
+        explain: `قرر القرطبي أن معناه: بعد أن نقصنا من أطرافهم، أفهم الغالبون؟ بل أنت يا محمد تغلبهم وتظهر عليهم.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «بَلْ تَأْتِيهِم ........ فَتَبْهَتُهُمْ فَلَا يَسْتَطِيعُونَ رَدَّهَا وَلَا هُمْ يُنظَرُونَ»`,
+        answer: `بَغْتَةً`,
+        acceptable: [`بغتة`, `بَغْتَةً`, `بغته`],
+        explain: `الآية 40: «بَلْ تَأْتِيهِم بَغْتَةً فَتَبْهَتُهُمْ».`
+      }
+    ]
+  },
+  {
+    id: `p5`,
+    num: 5,
+    title: `الصفحة 5: الإنذار بالوحي وقصة إبراهيم ومجادلة الأصنام`,
+    range: `الآيات 45 – 57`,
+    theme: `ميزان القسط يوم القيامة، كتاب موسى وهارون، وبداية قصة إبراهيم عليه السلام وكسر الأصنام.`,
+    ayahs: [
+      { n: 45, t: `قُلْ إِنَّمَا أُنذِرُكُم بِالْوَحْيِ ۚ وَلَا يَسْمَعُ الصُّمُّ الدُّعَاءَ إِذَا مَا يُنذَرُونَ` },
+      { n: 46, t: `وَلَئِن مَّسَّتْهُمْ نَفْحَةٌ مِّنْ عَذَابِ رَبِّكَ لَيَقُولُنَّ يَا وَيْلَنَا إِنَّا كُنَّا ظَالِمِينَ` },
+      { n: 47, t: `وَنَضَعُ الْمَوَازِينَ الْقِسْطَ لِيَوْمِ الْقِيَامَةِ فَلَا تُظْلَمُ نَفْسٌ شَيْئًا ۖ وَإِن كَانَ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ أَتَيْنَا بِهَا ۗ وَكَفَىٰ بِنَا حَاسِبِينَ` },
+      { n: 48, t: `وَلَقَدْ آتَيْنَا مُوسَىٰ وَهَارُونَ الْفُرْقَانَ وَضِيَاءً وَذِكْرًا لِّلْمُتَّقِينَ` },
+      { n: 49, t: `الَّذِينَ يَخْشَوْنَ رَبَّهُم بِالْغَيْبِ وَهُم مِّنَ السَّاعَةِ مُشْفِقُونَ` },
+      { n: 50, t: `وَهَٰذَا ذِكْرٌ مُّبَارَكٌ أَنزَلْنَاهُ ۚ أَفَأَنتُمْ لَهُ مُنكِرُونَ` },
+      { n: 51, t: `وَلَقَدْ آتَيْنَا إِبْرَاهِيمَ رُشْدَهُ مِن قَبْلُ وَكُنَّا بِهِ عَالِمِينَ` },
+      { n: 52, t: `إِذْ قَالَ لِأَبِيهِ وَقَوْمِهِ مَا هَٰذِهِ التَّمَاثِيلُ الَّتِي أَنتُمْ لَهَا عَاكِفُونَ` },
+      { n: 53, t: `قَالُوا وَجَدْنَا آبَاءَنَا لَهَا عَابِدِينَ` },
+      { n: 54, t: `قَالَ لَقَدْ كُنتُمْ أَنتُمْ وَآبَاؤُكُمْ فِي ضَلَالٍ مُّبِينٍ` },
+      { n: 55, t: `قَالُوا أَجِئْتَنَا بِالْحَقِّ أَمْ أَنتَ مِنَ اللَّاعِبِينَ` },
+      { n: 56, t: `قَالَ بَل رَّبُّكُمْ رَبُّ السَّمَاوَاتِ وَالْأَرْضِ الَّذِي فَطَرَهُنَّ وَأَنَا عَلَىٰ ذَٰلِكُم مِّنَ الشَّاهِدِينَ` },
+      { n: 57, t: `وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُم بَعْدَ أَن تُوَلُّوا مُدْبِرِينَ` }
+    ],
+    tafsir: {
+      overall: `تقرر الآيات أن الإنذار إنما يكون بالوحي، وأن من أصم الله قلبه لا ينتفع بالنداء، ثم تبرز عدالة الميزان الأخروي الذي لا يضيع فيه مثقال حبة من خردل. وبعد الإشارة إلى التوراة والقرآن، تشرع في سرد ملحمة التوحيد مع نبي الله إبراهيم عليه السلام ومناظرته لقومه وعزمه على تحطيم أصنامهم بالحجة والعمل.`,
+      fiqh: [
+        `حقيقة الميزان والعدل يوم القيامة: قرر القرطبي وجوب الإيمان بوزن الأعمال يوم القيامة بموازين العدل الحقيقية، وأن الجمع في «الْمَوَازِينَ» باعتبار تعدد الأعمال أو تعدد الأمم.`,
+        `بطلان التقليد الأعمى للآباء في العقيدة: احتج قوم إبراهيم بقولهم «وَجَدْنَا آبَاءَنَا لَهَا عَابِدِينَ» فرد عليهم بضلالهم هم وآبائهم؛ وفيه دليل على أن اتباع الآباء بغير حجة باطل شرعاً وعقلاً.`,
+        `الأيمان والتوكيد بالحلف: استشهد القرطبي بقول إبراهيم «وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُم» على جواز الحلف بالله على الطاعة وإزالة المنكر.`
+      ],
+      causes: `ذكر القرطبي في قصة إبراهيم أنه عليه السلام لما بلغ الرشد في صباه أنكر عبادة الأوثان، وانتهز فرصة خروج قومه إلى عيد لهم خارج المدينة ليحقق قسمه «لَأَكِيدَنَّ أَصْنَامَكُم» ليكشف لهم عجزها العملي بعد أن أعيتهم الحجة القولية.`,
+      linguistics: [
+        `«نَفْحَةٌ»: النفحة في الأصل الدفعة اليسيرة من الريح أو الشيء، أي لو أصابهم أدنى جزء من العذاب لصرخوا بالويل.`,
+        `«الْفُرْقَانَ وَضِيَاءً»: ردّ الزجاج على الفراء الذي زعم أن الواو زائدة، وبيّن أن الواو للعطف وجاءت لمعنى؛ فالفرقان التوراة التي فرقت بين الحلال والحرام، والضياء ما فيها من النور والهداية.`,
+        `«الشَّاهِدِينَ»: الشاهد يبين الحكم بالدليل، فالمعنى: وأنا مبين بالدليل والبرهان وحدانية فاطر السماوات والأرض.`
+      ],
+      summary: `في مسألة القراءات عند «وَلَا يَسْمَعُ الصُّمُّ الدُّعَاءَ»، أشار القرطبي إلى قراءة أبي عبد الرحمن السلمي بالبناء للمجهول (وَلَا يُسْمَعُ الصُّمُّ) أي لا يُسمِعهم الله سماع قبول وهداية. كما أكد أن العطف بالواو في «وَضِيَاءً» أرجح نحواً لإفادة تغاير الصفات.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `نحو ولغة`,
+        prompt: `لماذا رد الزجاج على الفراء في قوله تعالى «آتَيْنَا مُوسَىٰ وَهَارُونَ الْفُرْقَانَ وَضِيَاءً»؟`,
+        options: [
+          `لأن الواو تأتي لمعنى العطف وتغاير الصفات ولا تُزاد عبثاً`,
+          `لأن الضياء نعت لموسى وحده`,
+          `لأن الفرقان اسم مكان في سيناء`,
+          `لأن الآية خالية من حرف العطف`
+        ],
+        correct: 0,
+        explain: `بيّن القرطبي أن الزجاج رد زيادة الواو، موضحاً أنها تفيد الجمع بين التمييز (الفرقان) والنور والهداية (الضياء).`
+      },
+      {
+        type: `mcq`,
+        tag: `عقيدة وفقه`,
+        prompt: `ماذا ترد الآية 53-54 من حوار إبراهيم وقومه على من يحتج بعادات الآباء؟`,
+        options: [
+          `أن اتباع الآباء في الباطل والتقليد بغير دليل ضلال مبين`,
+          `أن تقليد الآباء واجب في كل حال`,
+          `أن الأصنام شفعاء مقربون`,
+          `أن المجادلة بالحق منهي عنها`
+        ],
+        correct: 0,
+        explain: `لم يقبل إبراهيم حجة «وَجَدْنَا آبَاءَنَا لَهَا عَابِدِينَ» بل وصف الجميع بالضلال المبين.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «وَنَضَعُ الْمَوَازِينَ ........ لِيَوْمِ الْقِيَامَةِ فَلَا تُظْلَمُ نَفْسٌ شَيْئًا»`,
+        answer: `الْقِسْطَ`,
+        acceptable: [`القسط`, `الْقِسْطَ`],
+        explain: `الآية 47: «وَنَضَعُ الْمَوَازِينَ الْقِسْطَ لِيَوْمِ الْقِيَامَةِ».`
+      }
+    ]
+  },
+  {
+    id: `p6`,
+    num: 6,
+    title: `الصفحة 6: تحطيم الأصنام وبرد النار والهجرة المباركة`,
+    range: `الآيات 58 – 72`,
+    theme: `إلزام المشركين بالحجة، معجزة النار برداً وسلاماً، ونجاة إبراهيم ولوط إلى الأرض المباركة.`,
+    ayahs: [
+      { n: 58, t: `فَجَعَلَهُمْ جُذَاذًا إِلَّا كَبِيرًا لَّهُمْ لَعَلَّهُمْ إِلَيْهِ يَرْجِعُونَ` },
+      { n: 59, t: `قَالُوا مَن فَعَلَ هَٰذَا بِآلِهَتِنَا إِنَّهُ لَمِنَ الظَّالِمِينَ` },
+      { n: 60, t: `قَالُوا سَمِعْنَا فَتًى يَذْكُرُهُمْ يُقَالُ لَهُ إِبْرَاهِيمُ` },
+      { n: 61, t: `قَالُوا فَأْتُوا بِهِ عَلَىٰ أَعْيُنِ النَّاسِ لَعَلَّهُمْ يَشْهَدُونَ` },
+      { n: 62, t: `قَالُوا أَأَنتَ فَعَلْتَ هَٰذَا بِآلِهَتِنَا يَا إِبْرَاهِيمُ` },
+      { n: 63, t: `قَالَ بَلْ فَعَلَهُ كَبِيرُهُمْ هَٰذَا فَاسْأَلُوهُمْ إِن كَانُوا يَنطِقُونَ` },
+      { n: 64, t: `فَرَجَعُوا إِلَىٰ أَنفُسِهِمْ فَقَالُوا إِنَّكُمْ أَنتُمُ الظَّالِمُونَ` },
+      { n: 65, t: `ثُمَّ نُكِسُوا عَلَىٰ رُءُوسِهِمْ لَقَدْ عَلِمْتَ مَا هَٰؤُلَاءِ يَنطِقُونَ` },
+      { n: 66, t: `قَالَ أَفَتَعْبُدُونَ مِن دُونِ اللَّهِ مَا لَا يَنفَعُكُمْ شَيْئًا وَلَا يَضُرُّكُمْ` },
+      { n: 67, t: `أُفٍّ لَّكُمْ وَلِمَا تَعْبُدُونَ مِن دُونِ اللَّهِ ۖ أَفَلَا تَعْقِلُونَ` },
+      { n: 68, t: `قَالُوا حَرِّقُوهُ وَانصُرُوا آلِهَتَكُمْ إِن كُنتُمْ فَاعِلِينَ` },
+      { n: 69, t: `قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ` },
+      { n: 70, t: `وَأَرَادُوا بِهِ كَيْدًا فَجَعَلْنَاهُمُ الْأَخْسَرِينَ` },
+      { n: 71, t: `وَنَجَّيْنَاهُ وَلُوطًا إِلَى الْأَرْضِ الَّتِي بَارَكْنَا فِيهَا لِلْعَالَمِينَ` },
+      { n: 72, t: `وَوَهَبْنَا لَهُ إِسْحَاقَ وَيَعْقُوبَ نَافِلَةً ۖ وَكُلًّا جَعَلْنَا صَالِحِينَ` }
+    ],
+    tafsir: {
+      overall: `يحطم إبراهيم الأصنام كلها إلا كبيرها ليوقع قومه في التناقض أمام أنفسهم، فلما اعترفوا بعجزها ثم عادوا إلى العناد، قرروا تحريقه بالنار، فجاء الأمر الإلهي «يَا نَارُ كُونِي بَرْدًا وَسَلَامًا»، فأبطل كيدهم ونجّاه ولوطاً إلى أرض الشام المباركة، ووهبه ذرية صالحة من إسحاق ويعقوب.`,
+      fiqh: [
+        `أسلوب المعاريض في الحجاج وإقامة الحجة: ناقش القرطبي قول إبراهيم «بَلْ فَعَلَهُ كَبِيرُهُمْ هَٰذَا» وقرر أنه لم يكن كذباً، بل هو من المعاريض الجائزة والمجادلة الإلزامية، كأنه يقول: اسألوهم إن نطقوا فحينئذٍ فعله كبيرهم؛ لإظهار بطلان عبادتهم.`,
+        `إعلان البراءة من الباطل: في قوله «أُفٍّ لَّكُمْ» جواز إظهار التضجر من الإصرار على الشرك بعد ظهور البينة.`,
+        `معاني البركة في الهجرة: نبه القرطبي أن الأرض المباركة هي الشام (بيت المقدس وما حوله)، وفيها جواز الهجرة من ديار الظلم لحفظ الدين.`
+      ],
+      causes: `نقل القرطبي عن المفسرين كالكلبي وغيره قصة إلْقاء إبراهيم في المنجنيق بأمر نمرود، وكيف سلب الله من النار خاصية الإحراق، حتى قيل إن نيران الأرض بردت يومئذٍ ولم تضر إبراهيم، بل أنِس بمجاورة مَلَك الظل، كما أشار إلى أن قول الله «وَسَلَامًا» منع أن يؤذيه بردها لو اقتصرت على البرد وحده.`,
+      linguistics: [
+        `«جُذَاذًا»: أي قِطعاً مكسورة متفتتة، من جَذَّ الشيءَ إذا قطعه.`,
+        `«نُكِسُوا عَلَىٰ رُءُوسِهِمْ»: استعارة لانقلاب فطرتهم وعودتهم إلى الباطل بعد لحظة انتباه واعتراف بالظلم.`,
+        `«نَافِلَةً»: النافلة هي الزيادة على المطلوب؛ فإبراهيم سأل ولداً (إسحاق)، فوهبه الله إسحاق وزاده يعقوب (ابن الابن) نافلةً وفضلاً.`
+      ],
+      summary: `رجح القرطبي في «بَلْ فَعَلَهُ كَبِيرُهُمْ» أنه شرط مضمر لإفحام الخصم لا كذب حقيقي، وهو ما يوافق عصمة الأنبياء. كما لفت إلى دقة الجمع بين «بَرْدًا» و«سَلَامًا»، إذ لولا «سلاماً» لأهلكه البرد، وفيه درس في توازن النعم الإلهية.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `عصمة الأنبياء وفقه الحجاج`,
+        prompt: `كيف وجّه الإمام القرطبي قول إبراهيم «بَلْ فَعَلَهُ كَبِيرُهُمْ هَٰذَا» حفاظاً على عصمة الأنبياء؟`,
+        options: [
+          `أنه من المعاريض والمجادلة الإلزامية المقيدة بشرط «إن كانوا ينطقون»`,
+          `أنه نسي من الذي حطم الأصنام`,
+          `أن كبير الأصنام تحرك بالفعل`,
+          `أن المقصود غير إبراهيم`
+        ],
+        correct: 0,
+        explain: `قرّر القرطبي أنه تعريض وتبكيت إلزامي للخصوم لإقرارهم أن الأصنام لا تنطق ولا تتحرك.`
+      },
+      {
+        type: `mcq`,
+        tag: `لطائف لغوية`,
+        prompt: `ما المقصود بكلمة «نَافِلَةً» في قوله تعالى «وَوَهَبْنَا لَهُ إِسْحَاقَ وَيَعْقُوبَ نَافِلَةً»؟`,
+        options: [
+          `زيادة وفضلاً فوق ما سأل ودعا به`,
+          `صلاة تطوع في الليل`,
+          `مغفرة لذنوب الماضي`,
+          `مالاً وفيراً في الهجرة`
+        ],
+        correct: 0,
+        explain: `النافلة هي العطية الزائدة على ما طلب الداعي؛ فطلب الولد فرزق إسحاق وزيد يعقوب نافلة.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «قُلْنَا يَا نَارُ كُونِي ........ وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ»`,
+        answer: `بَرْدًا`,
+        acceptable: [`بردا`, `بَرْدًا`, `برداً`],
+        explain: `الآية 69: «قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ».`
+      }
+    ]
+  },
+  {
+    id: `p7`,
+    num: 7,
+    title: `الصفحة 7: أئمة الهدى وحكمة داود وسليمان`,
+    range: `الآيات 73 – 81`,
+    theme: `إمامة آل إبراهيم، نجاة لوط ونوح، والقضاء العادل في الحرث، وتسخير الجبال والطير والريح.`,
+    ayahs: [
+      { n: 73, t: `وَجَعَلْنَاهُمْ أَئِمَّةً يَهْدُونَ بِأَمْرِنَا وَأَوْحَيْنَا إِلَيْهِمْ فِعْلَ الْخَيْرَاتِ وَإِقَامَ الصَّلَاةِ وَإِيتَاءَ الزَّكَاةِ ۖ وَكَانُوا لَنَا عَابِدِينَ` },
+      { n: 74, t: `وَلُوطًا آتَيْنَاهُ حُكْمًا وَعِلْمًا وَنَجَّيْنَاهُ مِنَ الْقَرْيَةِ الَّتِي كَانَت تَّعْمَلُ الْخَبَائِثَ ۗ إِنَّهُمْ كَانُوا قَوْمَ سَوْءٍ فَاسِقِينَ` },
+      { n: 75, t: `وَأَدْخَلْنَاهُ فِي رَحْمَتِنَا ۖ إِنَّهُ مِنَ الصَّالِحِينَ` },
+      { n: 76, t: `وَنُوحًا إِذْ نَادَىٰ مِن قَبْلُ فَاسْتَجَبْنَا لَهُ فَنَجَّيْنَاهُ وَأَهْلَهُ مِنَ الْكَرْبِ الْعَظِيمِ` },
+      { n: 77, t: `وَنَصَرْنَاهُ مِنَ الْقَوْمِ الَّذِينَ كَذَّبُوا بِآيَاتِنَا ۚ إِنَّهُمْ كَانُوا قَوْمَ سَوْءٍ فَأَغْرَقْنَاهُمْ أَجْمَعِينَ` },
+      { n: 78, t: `وَدَاوُودَ وَسُلَيْمَانَ إِذْ يَحْكُمَانِ فِي الْحَرْثِ إِذْ نَفَشَتْ فِيهِ غَنَمُ الْقَوْمِ وَكُنَّا لِحُكْمِهِمْ شَاهِدِينَ` },
+      { n: 79, t: `فَفَهَّمْنَاهَا سُلَيْمَانَ ۚ وَكُلًّا آتَيْنَا حُكْمًا وَعِلْمًا ۚ وَسَخَّرْنَا مَعَ دَاوُودَ الْجِبَالَ يُسَبِّحْنَ وَالطَّيْرَ ۚ وَكُنَّا فَاعِلِينَ` },
+      { n: 80, t: `وَعَلَّمْنَاهُ صَنْعَةَ لَبُوسٍ لَّكُمْ لِتُحْصِنَكُم مِّن بَأْسِكُمْ ۖ فَهَلْ أَنتُمْ شَاكِرُونَ` },
+      { n: 81, t: `وَلِسُلَيْمَانَ الرِّيحَ عَاصِفَةً تَجْرِي بِأَمْرِهِ إِلَى الْأَرْضِ الَّتِي بَارَكْنَا فِيهَا ۚ وَكُنَّا بِكُلِّ شَيْءٍ عَالِمِينَ` }
+    ],
+    tafsir: {
+      overall: `تنتقل السورة في موكب الأنبياء لتذكر فضائلهم: آل إبراهيم أئمة في الخير والصلاة والزكاة، ولوط أُوتي حكماً وعلماً ونجّي من قرية الخبائث، ونوح أُجيب دعاؤه فأهلك الله المكذبين، ثم تقف وقفة قضائية رائعة عند حكم داود وسليمان في مسألة الغنم التي رعت زرع القوم ليلاً، وما أوتيه داود من صناعة الدروع وتسخير الجبال وسليمان من تسخير الريح.`,
+      fiqh: [
+        `حكم إتلاف البهائم للزرع ليلاً ونهاراً: أفاض القرطبي هنا في مسألة فقهية كبرى! فقرّر أن حكم داود كان بدفع الغنم ذاتها لصاحب الحرث، وحكم سليمان كان بانتفاع صاحب الحرث بألبان الغنم وأصوافها بينما يقوم أصحاب الغنم بإصلاح الحرث حتى يعود كما كان ثم يترادّان. واستدل المالكية والشافعية وغيرهم بهذه القصة على أن مالك الدواب يضمن ما أفسدته ليلاً لأن العرف حفظ الماشية ليلاً، بينما على أهل الزرع حفظ زرعهم نهاراً (حديث البراء بن عازب).`,
+        `أدب الخلاف وتصويب المجتهد: في قوله «فَفَهَّمْنَاهَا سُلَيْمَانَ ۚ وَكُلًّا آتَيْنَا حُكْمًا وَعِلْمًا» أصل في أن القاضي والمجتهد قد يصيب أو يخطئ في اجتهاده مع بقاء فضله وعلمه وأجره دون قدح فيه.`,
+        `مشروعية الصناعات الحربية والوقائية: في تعليم داود صنعة اللبوس (الدروع) دليل على فضل اتخاذ أسباب القوة والحماية وشكر الله على الصناعات النافعة.`
+      ],
+      causes: `ذكر المفسرون في تفسير القرطبي أن غنماً دخلت كرماً أو زرعاً ليلاً فأفسدته، فترافع الفريقان إلى داود عليه السلام فقضى بالغنم لصاحب الحرث تقاصّاً بقيمة الضرر، فمرّوا بسليمان وكان فتياً فأشار بحكم أرفق بالطرفين دون نزع الملكية الدائم، وهو الانتفاع المؤقت بالغنم ريثما يعود الزرع إلى هيئته، فأقر داود حكم سليمان.`,
+      linguistics: [
+        `«نَفَشَتْ»: النَّفْش هو رعي الماشية ليلاً بلا راعٍ، أما الهَمْل فبالنهار أو مطلقاً، وهو قيد دقيق اعتمد عليه الفقهاء في التضمين.`,
+        `«لَبُوسٍ»: اسم يقع على كل ما يُلبس من السلاح كالدروع، والمراد هنا الدروع المسرودة من الحديد المذلل لداود.`,
+        `«وَكُنَّا لِحُكْمِهِمْ شَاهِدِينَ»: جُمع الضمير (حكمهم) مع أن القاضي اثنان لأن المراد داود وسليمان والمتخاصمين، أو لأن أقل الجمع اثنان عند بعض النحاة.`
+      ],
+      summary: `يرجح القرطبي أن شريعة من قبلنا حجة إذا أُقرت أو لم تُنسخ، وأن قضاء سليمان لم يكن نسخاً بل اجتهاداً أرشد إليه التوفيق الإلهي؛ ويقرر في مسألة ضمان البهائم مذهب مالك والشافعي في التفريق بين الليل (يضمن صاحب الغنم) والنهار (لا يضمن إلا بتفريط).`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `مسألة فقهية عند القرطبي`,
+        prompt: `ما الفرق الفقهي الدقيق الذي استنبطه الفقهاء من لفظ «نَفَشَتْ» في آية الحرث؟`,
+        options: [
+          `أن النفش رعي الغنم ليلاً، فيضمن صاحبها ما أتلفت ليلاً لا نهاراً إلا بتفريط`,
+          `أن النفش خاص بالإبل دون الغنم`,
+          `أن الزرع لا يُضمن في الشريعة مطلقاً`,
+          `أن الحكم يقع على الراعي بالحبس لا بالمال`
+        ],
+        correct: 0,
+        explain: `«نَفَشَتْ» خاص بالرعي ليلاً؛ لأن العادة حفظ المواشي ليلاً وحفظ الحرث نهاراً.`
+      },
+      {
+        type: `mcq`,
+        tag: `فقه القضاء`,
+        prompt: `علامَ يدل الجمع بين «فَفَهَّمْنَاهَا سُلَيْمَانَ» و«وَكُلًّا آتَيْنَا حُكْمًا وَعِلْمًا»؟`,
+        options: [
+          `أن المجتهد إذا خالفه غيره بأصوب منه لا يُنزع عنه وصف العلم والفضل`,
+          `أن داود عليه السلام لم يكن نبياً`,
+          `أن القضاء الواحد لا يتغير أبداً`,
+          `أن الشهادة في القضاء غير مشروعة`
+        ],
+        correct: 0,
+        explain: `جمع الله لهما الثناء بالعلم والحكم مع تخصيص سليمان بفهم تلك القضية بعينها.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «وَعَلَّمْنَاهُ صَنْعَةَ ........ لَّكُمْ لِتُحْصِنَكُم مِّن بَأْسِكُمْ ۖ فَهَلْ أَنتُمْ شَاكِرُونَ»`,
+        answer: `لَبُوسٍ`,
+        acceptable: [`لبوس`, `لَبُوسٍ`],
+        explain: `الآية 80: «وَعَلَّمْنَاهُ صَنْعَةَ لَبُوسٍ لَّكُمْ».`
+      }
+    ]
+  },
+  {
+    id: `p8`,
+    num: 8,
+    title: `الصفحة 8: ابتلاء أيوب، نداء ذي النون، وزكريا`,
+    range: `الآيات 82 – 90`,
+    theme: `تسخير الشياطين لسليمان، صبر أيوب، تسبيح يونس في الظلمات، ودعاء زكريا.`,
+    ayahs: [
+      { n: 82, t: `وَمِنَ الشَّيَاطِينِ مَن يَغُوصُونَ لَهُ وَيَعْمَلُونَ عَمَلًا دُونَ ذَٰلِكَ ۖ وَكُنَّا لَهُمْ حَافِظِينَ` },
+      { n: 83, t: `وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُ أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ` },
+      { n: 84, t: `فَاسْتَجَبْنَا لَهُ فَكَشَفْنَا مَا بِهِ مِن ضُرٍّ ۖ وَآتَيْنَاهُ أَهْلَهُ وَمِثْلَهُم مَّعَهُمْ رَحْمَةً مِّنْ عِندِنَا وَذِكْرَىٰ لِلْعَابِدِينَ` },
+      { n: 85, t: `وَإِسْمَاعِيلَ وَإِدْرِيسَ وَذَا الْكِفْلِ ۖ كُلٌّ مِّنَ الصَّابِرِينَ` },
+      { n: 86, t: `وَأَدْخَلْنَاهُمْ فِي رَحْمَتِنَا ۖ إِنَّهُم مِّنَ الصَّالِحِينَ` },
+      { n: 87, t: `وَذَا النُّونِ إِذ ذَّهَبَ مُغَاضِبًا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِي الظُّلُمَاتِ أَن لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ` },
+      { n: 88, t: `فَاسْتَجَبْنَا لَهُ وَنَجَّيْنَاهُ مِنَ الْغَمِّ ۚ وَكَذَٰلِكَ نُنجِي الْمُؤْمِنِينَ` },
+      { n: 89, t: `وَزَكَرِيَّا إِذْ نَادَىٰ رَبَّهُ رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ` },
+      { n: 90, t: `فَاسْتَجَبْنَا لَهُ وَوَهَبْنَا لَهُ يَحْيَىٰ وَأَصْلَحْنَا لَهُ زَوْجَهُ ۚ إِنَّهُمْ كَانُوا يُسَارِعُونَ فِي الْخَيْرَاتِ وَيَدْعُونَنَا رَغَبًا وَرَهَبًا ۖ وَكَانُوا لَنَا خَاشِعِينَ` }
+    ],
+    tafsir: {
+      overall: `تفيض هذه الآيات بدروس الفرج بعد الشدة وسرعة استجابة الدعاء لمن لجأ إلى الله: فأيوب عليه السلام يشكو ضره بأدب جم «وَأَنتَ أَرْحَمُ الرَّاحِمِينَ» فيكشف الله ضره ويعوضه أضعافاً، ويونس (ذو النون) ينادي بالتوحيد والاستغفار في الظلمات الثلاث فينجيه الله ويعمم البشارة لكل مؤمن، وزكريا يدعو بالذرية الصالحة رغم الكبر وعقم زوجته فيرزق يحيى عليه السلام.`,
+      fiqh: [
+        `أدب الدعاء والشكوى إلى الله: لاحظ القرطبي أن إظهار الضر لله مع الثناء عليه «أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ» لا ينافي الصبر الجميل، بل هو عين العبودية والافتقار.`,
+        `فضل دعوة ذي النون في الكرب: روى القرطبي الحديث الصحيح أن دعوة ذي النون «لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ» ما دعا بها مسلم في شيء قط إلا استجاب الله له، عملاً بوعده «وَكَذَٰلِكَ نُنجِي الْمُؤْمِنِينَ».`,
+        `أسباب استجابة الدعاء الثلاثة في الآية 90: المسارعة في الخيرات، والدعاء في الرغبة والرهبة (الرجاء والخوف)، والخشوع الدائم لله.`
+      ],
+      causes: `استعرض القرطبي قصة نبي الله يونس عليه السلام حين غضب على قومه في نينوى وخرج قبل أن يؤذن له بالرحيل، فركب السفينة وأُلقي في البحر والتقمه الحوت فاجتمعت عليه ظلمة الليل وظلمة البحر وظلمة بطن الحوت. كما ذكر قصة زكريا عليه السلام وإصلاح الله لزوجته بعد أن كانت عاقراً لا تلد وقيل كان في لسانها شيء فأُصلح.`,
+      linguistics: [
+        `«فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ»: نبّه القرطبي إلى خطأ من فهم «نَقْدِرَ» من القدرة، فالكفر بالقدرة لا يقع من نبي؛ بل هو من القَدَر بمعنى التضييق كما في «وَمَن قُدِرَ عَلَيْهِ رِزْقُهُ»، أي ظن أن لن نضيق عليه في بطن الحوت أو نعاقبه لمغاضبته قومه.`,
+        `«وَذَا النُّونِ»: النون في اللغة الحوت، وذو النون أي صاحب الحوت.`,
+        `«رَغَبًا وَرَهَبًا»: مصدران في موضع الحال، أي راغبين في رحمة الله وراهبين من عذابه.`
+      ],
+      summary: `حسم الإمام القرطبي تأويل «أَن لَّن نَّقْدِرَ عَلَيْهِ» بتنزيه يونس عليه السلام عن الشك في قدرة الله، مرجحاً أن معناه: لن نضيق عليه ولن نحبسَه، وقيل بمعنى القضاء والحكم، وهو من أدق مباحث العقيدة والتفسير اللغوي في السورة.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `تحقيق لغوي وعقدي`,
+        prompt: `ما التأويل الصحيح الذي قرره القرطبي لقوله تعالى عن يونس «فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ»؟`,
+        options: [
+          `أي لن نُضيّق عليه، من القَدْر والتضييق لا من العجز والقدرة`,
+          `أي لن نعرف مكانه في البحر`,
+          `أي أنه أنكر قدرة الله على إحيائه`,
+          `أي أنه ظن أن الحوت سيعيش معه للأبد`
+        ],
+        correct: 0,
+        explain: `نزّه القرطبي نبي الله يونس عن الشك في قدرة الله، وفسّر «نقدر» بالتضييق والحبس كما في آية الرزق.`
+      },
+      {
+        type: `mcq`,
+        tag: `أسباب الإجابة`,
+        prompt: `ما الصفات الثلاث التي ختمت بها الآية 90 سبباً لاستجابة دعاء الأنبياء؟`,
+        options: [
+          `المسارعة في الخيرات، الدعاء رغباً ورهباً، والخشوع`,
+          `كثرة المال، طول السفر، وقوة البدن`,
+          `ترك الأهل، الصمت الدائم، وبناء القصور`,
+          `تأخير الدعاء إلى آخر العمر`
+        ],
+        correct: 0,
+        explain: `قال تعالى: «إِنَّهُمْ كَانُوا يُسَارِعُونَ فِي الْخَيْرَاتِ وَيَدْعُونَنَا رَغَبًا وَرَهَبًا ۖ وَكَانُوا لَنَا خَاشِعِينَ».`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «فَاسْتَجَبْنَا لَهُ وَنَجَّيْنَاهُ مِنَ ........ ۚ وَكَذَٰلِكَ نُنجِي الْمُؤْمِنِينَ»`,
+        answer: `الْغَمِّ`,
+        acceptable: [`الغم`, `الْغَمِّ`],
+        explain: `الآية 88: «فَاسْتَجَبْنَا لَهُ وَنَجَّيْنَاهُ مِنَ الْغَمِّ ۚ وَكَذَٰلِكَ نُنجِي الْمُؤْمِنِينَ».`
+      }
+    ]
+  },
+  {
+    id: `p9`,
+    num: 9,
+    title: `الصفحة 9: مريم عليها السلام، وحدة الأمة، وأشراط الساعة`,
+    range: `الآيات 91 – 101`,
+    theme: `معجزة عيسى ومريم، الأمة الواحدة، خروج يأجوج ومأجوج، ومصير الكافرين والمحسنين.`,
+    ayahs: [
+      { n: 91, t: `وَالَّتِي أَحْصَنَتْ فَرْجَهَا فَنَفَخْنَا فِيهَا مِن رُّوحِنَا وَجَعَلْنَاهَا وَابْنَهَا آيَةً لِّلْعَالَمِينَ` },
+      { n: 92, t: `إِنَّ هَٰذِهِ أُمَّتُكُمْ أُمَّةً وَاحِدَةً وَأَنَا رَبُّكُمْ فَاعْبُدُونِ` },
+      { n: 93, t: `وَتَقَطَّعُوا أَمْرَهُم بَيْنَهُمْ ۖ كُلٌّ إِلَيْنَا رَاجِعُونَ` },
+      { n: 94, t: `فَمَن يَعْمَلْ مِنَ الصَّالِحَاتِ وَهُوَ مُؤْمِنٌ فَلَا كُفْرَانَ لِسَعْيِهِ وَإِنَّا لَهُ كَاتِبُونَ` },
+      { n: 95, t: `وَحَرَامٌ عَلَىٰ قَرْيَةٍ أَهْلَكْنَاهَا أَنَّهُمْ لَا يَرْجِعُونَ` },
+      { n: 96, t: `حَتَّىٰ إِذَا فُتِحَتْ يَأْجُوجُ وَمَأْجُوجُ وَهُم مِّن كُلِّ حَدَبٍ يَنسِلُونَ` },
+      { n: 97, t: `وَاقْتَرَبَ الْوَعْدُ الْحَقُّ فَإِذَا هِيَ شَاخِصَةٌ أَبْصَارُ الَّذِينَ كَفَرُوا يَا وَيْلَنَا قَدْ كُنَّا فِي غَفْلَةٍ مِّنْ هَٰذَا بَلْ كُنَّا ظَالِمِينَ` },
+      { n: 98, t: `إِنَّكُمْ وَمَا تَعْبُدُونَ مِن دُونِ اللَّهِ حَصَبُ جَهَنَّمَ أَنتُمْ لَهَا وَارِدُونَ` },
+      { n: 99, t: `لَوْ كَانَ هَٰؤُلَاءِ آلِهَةً مَّا وَرَدُوهَا ۖ وَكُلٌّ فِيهَا خَالِدُونَ` },
+      { n: 100, t: `لَهُمْ فِيهَا زَفِيرٌ وَهُمْ فِيهَا لَا يَسْمَعُونَ` },
+      { n: 101, t: `إِنَّ الَّذِينَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَىٰ أُولَٰئِكَ عَنْهَا مُبْعَدُونَ` }
+    ],
+    tafsir: {
+      overall: `تُختتم قصص الأنبياء بذكر عفة مريم البتول وآية ولادة عيسى عليه السلام، ثم تعلن المبدأ الجامع: دين الأنبياء جميعاً أمة وملة واحدة، وإن تفرّقت الأهواء فالمرجع إلى الله. وتؤكد أن السعي الصالح المقترن بالإيمان محفوظ مشكور، بينما تأتي الساعة بعد خروج يأجوج ومأجوج، ويُلقى المشركون وأصنامهم في النار، ويُبعد أهل الحسنى عن النار.`,
+      fiqh: [
+        `اشتراط الإيمان لقبول العمل الصالح: استدل القرطبي بقوله «فَمَن يَعْمَلْ مِنَ الصَّالِحَاتِ وَهُوَ مُؤْمِنٌ فَلَا كُفْرَانَ لِسَعْيِهِ» على أن الأعمال الصالحة لا يُنتفع بثوابها الأخروي إلا مع أصل الإيمان.`,
+        `الاستدلال على خروج عيسى والمسيح والملائكة من «حَصَبُ جَهَنَّمَ»: استشكل ابن الزبعري الآية 98 محتجاً بعبادة النصارى للمسيح والملائكة، فأجيب بأن «مَا» لغير العقلاء (الأصنام والأحجار)، وأن الصالحين المعبودين بغير رضاهم مبعدون بالآية 101 «أُولَٰئِكَ عَنْهَا مُبْعَدُونَ».`,
+        `إجماع العلماء على وجوب وحدة الأمة ونبذ التفرق في الدين: في قوله «وَتَقَطَّعُوا أَمْرَهُم بَيْنَهُمْ» ذمٌّ للتشرذم والبدع.`
+      ],
+      causes: `روى القرطبي عن ابن عباس في سبب نزول «إِنَّكُمْ وَمَا تَعْبُدُونَ مِن دُونِ اللَّهِ حَصَبُ جَهَنَّمَ» أن عبد الله بن الزبعرى خاصم النبي صلى الله عليه وسلم قائلاً: قد عُبدت الملائكة وعيسى وعزير أفهؤلاء في النار؟ فنزل قوله تعالى «إِنَّ الَّذِينَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَىٰ أُولَٰئِكَ عَنْهَا مُبْعَدُونَ» تبرئةً للأنبياء والملائكة.`,
+      linguistics: [
+        `«فَلَا كُفْرَانَ لِسَعْيِهِ»: الكفران هنا بمعنى الجحود وضياع الأجر، أي لا يُجحد عمله بل يُشكر ويُثاب عليه.`,
+        `«مِّن كُلِّ حَدَبٍ يَنسِلُونَ»: الحدب ما ارتفع من الأرض، وينسلون أي يسرعون في المشي والانحدار.`,
+        `«حَصَبُ جَهَنَّمَ»: الحصب ما يُرمى به في النار لتأجيجها كالحطب والوقود، وأصله الحجارة التي يُحصب بها.`
+      ],
+      summary: `رجّح القرطبي في «وَحَرَامٌ عَلَىٰ قَرْيَةٍ» مع قراءة حمزة والكسائي «وَحِرْمٌ» أن المعنى: ممتنع على أهل القرى المهلكة الرجوع إلى الدنيا للتوبة أو النجاة بعد الموت، وزيدت «لا» في «أَنَّهُمْ لَا يَرْجِعُونَ» تأكيداً للامتناع في لسان العرب.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `أسباب النزول`,
+        prompt: `فيمَ نزلت الآية 101 «إِنَّ الَّذِينَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَىٰ أُولَٰئِكَ عَنْهَا مُبْعَدُونَ»؟`,
+        options: [
+          `تبرئةً للملائكة وعيسى وعزير عندما خاصم ابن الزبعرى بآية حصب جهنم`,
+          `في غزوة تبوك`,
+          `في مسألة تقسيم الغنائم`,
+          `في قصة أصحاب الكهف`
+        ],
+        correct: 0,
+        explain: `نزلت لبيان أن الأنبياء والملائكة الذين عُبدوا من دون الله مبعدون عن جهنم لأنهم لم يرضوا بعبادتهم.`
+      },
+      {
+        type: `mcq`,
+        tag: `لطائف لغوية`,
+        prompt: `ما معنى «حَدَبٍ يَنسِلُونَ» في وصف خروج يأجوج ومأجوج؟`,
+        options: [
+          `من كل مرتفع من الأرض يسرعون في السير`,
+          `من كل بحر عميق يغوصون`,
+          `من كل نجم في السماء يسقطون`,
+          `من كل وادٍ يختبئون`
+        ],
+        correct: 0,
+        explain: `الحدب المكان المرتفع، والنسلان الإسراع في المشي.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «إِنَّ هَٰذِهِ أُمَّتُكُمْ أُمَّةً ........ وَأَنَا رَبُّكُمْ فَاعْبُدُونِ»`,
+        answer: `وَاحِدَةً`,
+        acceptable: [`واحدة`, `وَاحِدَةً`, `واحده`],
+        explain: `الآية 92: «إِنَّ هَٰذِهِ أُمَّتُكُمْ أُمَّةً وَاحِدَةً».`
+      }
+    ]
+  },
+  {
+    id: `p10`,
+    num: 10,
+    title: `الصفحة 10: أمن المؤمنين، طي السماء، والرحمة المهداة`,
+    range: `الآيات 102 – 112`,
+    theme: `نعيم السابقين بالحسنى، طي السماء كطي السجل، وراثة الصالحين للأرض، والختام بالرحمة للعالمين.`,
+    ayahs: [
+      { n: 102, t: `لَا يَسْمَعُونَ حَسِيسَهَا ۖ وَهُمْ فِي مَا اشْتَهَتْ أَنفُسُهُمْ خَالِدُونَ` },
+      { n: 103, t: `لَا يَحْزُنُهُمُ الْفَزَعُ الْأَكْبَرُ وَتَتَلَقَّاهُمُ الْمَلَائِكَةُ هَٰذَا يَوْمُكُمُ الَّذِي كُنتُمْ تُوعَدُونَ` },
+      { n: 104, t: `يَوْمَ نَطْوِي السَّمَاءَ كَطَيِّ السِّجِلِّ لِلْكُتُبِ ۚ كَمَا بَدَأْنَا أَوَّلَ خَلْقٍ نُّعِيدُهُ ۚ وَعْدًا عَلَيْنَا ۚ إِنَّا كُنَّا فَاعِلِينَ` },
+      { n: 105, t: `وَلَقَدْ كَتَبْنَا فِي الزَّبُورِ مِن بَعْدِ الذِّكْرِ أَنَّ الْأَرْضَ يَرِثُهَا عِبَادِيَ الصَّالِحُونَ` },
+      { n: 106, t: `إِنَّ فِي هَٰذَا لَبَلَاغًا لِّقَوْمٍ عَابِدِينَ` },
+      { n: 107, t: `وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ` },
+      { n: 108, t: `قُلْ إِنَّمَا يُوحَىٰ إِلَيَّ أَنَّمَا إِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ فَهَلْ أَنتُم مُّسْلِمُونَ` },
+      { n: 109, t: `فَإِن تَوَلَّوْا فَقُلْ آذَنتُكُمْ عَلَىٰ سَوَاءٍ ۖ وَإِنْ أَدْرِي أَقَرِيبٌ أَم بَعِيدٌ مَّا تُوعَدُونَ` },
+      { n: 110, t: `إِنَّهُ يَعْلَمُ الْجَهْرَ مِنَ الْقَوْلِ وَيَعْلَمُ مَا تَكْتُمُونَ` },
+      { n: 111, t: `وَإِنْ أَدْرِي لَعَلَّهُ فِتْنَةٌ لَّكُمْ وَمَتَاعٌ إِلَىٰ حِينٍ` },
+      { n: 112, t: `قَالَ رَبِّ احْكُم بِالْحَقِّ ۗ وَرَبُّنَا الرَّحْمَٰنُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ` }
+    ],
+    tafsir: {
+      overall: `تختم السورة بأجمل مشهد لأهل الإيمان: لا يسمعون حسيس النار، ولا يحزنهم الفزع الأكبر، وتستقبلهم الملائكة بالبشرى. ثم تُذكر آية البعث وطي السماوات كطي الصحف، والوعد التاريخي والأخروي بوراثة الأرض للصالحين، ويُختم الموكب النبوي كله بأن بعثة محمد صلى الله عليه وسلم رحمة عامة للعالمين، مع البلاغ الصريح والتفويض التام إلى الله.`,
+      fiqh: [
+        `أحكام المعاهدات وإعلام العدو بنبذ العهد: استنبط القرطبي من قوله «آذَنتُكُمْ عَلَىٰ سَوَاءٍ» وجوب إعلام العدو المحارب بنقض العهد إذا خيف منهم خيانة حتى يستوي الفريقان في العلم، ولا يجوز الغدر (كما في آية الأنفال: «فَانبِذْ إِلَيْهِمْ عَلَىٰ سَوَاءٍ»).`,
+        `عموم الرحمة المحمدية: قرر القرطبي عند «وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ» أن بعثته رحمة للمؤمنين بالهداية والفوز، وللكافرين بتأخير عذاب الاستئصال في الدنيا، وللمخلوقات بسنن الرحمة والعدل.`,
+        `الاستعانة بالله وحده عند افتراءات الخصوم: في ختام السورة «وَرَبُّنَا الرَّحْمَٰنُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ» سنة الأنبياء في اللجوء إلى الله.`
+      ],
+      causes: `روى القرطبي في حديث البخاري ومسلم عند قوله «كَمَا بَدَأْنَا أَوَّلَ خَلْقٍ نُّعِيدُهُ» أن النبي صلى الله عليه وسلم خطب قائلاً: «إنكم محشورون حفاة عراة غرلاً» ثم قرأ هذه الآية. وذكر عند «وَلَقَدْ كَتَبْنَا فِي الزَّبُورِ» أنه الكتب المنزلة بعد اللوح المحفوظ (الذكر)، وفيه بشرى للأمة الصالحة بوراثة الأرض والجنة.`,
+      linguistics: [
+        `«حَسِيسَهَا»: صوت لهيبها وحس حركتها، فالمؤمنون لا يسمعون حتى أدنى صوت للنار.`,
+        `«السِّجِلِّ»: الصحيفة والكتاب المكتوب؛ والمعنى نطوي السماء كما يطوي الكاتب الصحيفة على ما فيها، وقيل السجل اسم ملك يطوي صحف الأعمال.`,
+        `«آذَنتُكُمْ عَلَىٰ سَوَاءٍ»: أعلمتكم بالحق والإنذار إعلاماً يستوي فيه علمي وعلمكم دون كتمان ولا غدر.`
+      ],
+      summary: `يرجح القرطبي في «الْأَرْضَ يَرِثُهَا عِبَادِيَ الصَّالِحُونَ» شمولها لأرض الجنة ولأرض الدنيا بالتمكين والفتح لأمة الإسلام (كما في حديث: زُويت لي الأرض). كما يرجح في «السِّجِلِّ» أن المراد به الصحيفة والكتاب لأن التشبيه بـ«لِلْكُتُبِ» أظهر في كلام العرب. وبها تم تفسير سورة الأنبياء بحمد الله.`
+    },
+    quiz: [
+      {
+        type: `mcq`,
+        tag: `فقه السير والمعاهدات`,
+        prompt: `ما الحكم الفقهي الذي أشار إليه القرطبي عند قوله تعالى «فَقُلْ آذَنتُكُمْ عَلَىٰ سَوَاءٍ»؟`,
+        options: [
+          `وجوب إعلام العدو بنبذ العهد قبل القتال ليصبح العلم متساوياً ومنع الغدر`,
+          `جواز الكتمان في البيوع`,
+          `مشروعية الأذان للصلوات الخمس فقط`,
+          `القسمة المتساوية في الميراث`
+        ],
+        correct: 0,
+        explain: `معناه أعلمتكم إعلاماً مستوياً في العلم بيننا، ومثله نبذ العهد على سواء لمنع الغدر.`
+      },
+      {
+        type: `mcq`,
+        tag: `ترجيح القرطبي`,
+        prompt: `ما القول الراجح عند القرطبي في معنى «السِّجِلِّ» في قوله «كَطَيِّ السِّجِلِّ لِلْكُتُبِ»؟`,
+        options: [
+          `الصحيفة والكتاب المكتوب يطويه الكاتب`,
+          `البحر المحيط بالأرض`,
+          `السحاب الممطر`,
+          `الجبل العظيم`
+        ],
+        correct: 0,
+        explain: `رجح القرطبي أن السجل هو الصحيفة والكتاب كما يطوي الكاتب صحف المكتوب.`
+      },
+      {
+        type: `fill`,
+        tag: `تثبيت الحفظ`,
+        prompt: `أكمل الآية: «وَمَا أَرْسَلْنَاكَ إِلَّا ........ لِّلْعَالَمِينَ»`,
+        answer: `رَحْمَةً`,
+        acceptable: [`رحمة`, `رَحْمَةً`, `رحمه`],
+        explain: `الآية 107: «وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ».`
+      }
+    ]
+  }
+];
+
+const FINAL_EXAM_QUESTIONS = [
+  {
+    pageRef: `الصفحة 1`,
+    tag: `أسباب النزول`,
+    prompt: `أي صحابي رضي الله عنه قال عن الكهف ومريم وطه والأنبياء: «من العتاق الأول وهن من تلادي»؟`,
+    options: [`عبد الله بن مسعود`, `زيد بن ثابت`, `أبو هريرة`, `سعد بن أبي وقاص`],
+    correct: 0,
+    explain: `روى القرطبي هذا الأثر الشهير عن عبد الله بن مسعود رضي الله عنه في افتتاح السورة.`
+  },
+  {
+    pageRef: `الصفحة 1`,
+    tag: `مسألة فقهية`,
+    prompt: `استنبط القرطبي من «فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ» قاعدة:`,
+    options: [`رجوع الجاهل بالمسألة إلى العالم الثقة وسؤاله`, `ترك العمل بالحديث الآحاد`, `الاكتفاء بالرأي المجرد`, `منع الفتيا في السفر`],
+    correct: 0,
+    explain: `أصل في وجوب سؤال أهل العلم عند عدم المعرفة.`
+  },
+  {
+    pageRef: `الصفحة 2`,
+    tag: `عقيدة ومنطق`,
+    prompt: `ما الدليل الكلامي الشهير المستنبط من «لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا»؟`,
+    options: [`دليل التمانع`, `دليل الدور`, `دليل العرف`, `دليل الاستحسان`],
+    correct: 0,
+    explain: `لأن تعدد الآلهة يؤدي إلى التدافع واختلاف التدبير فيفسد الكون.`
+  },
+  {
+    pageRef: `الصفحة 2`,
+    tag: `قراءات ولغة`,
+    prompt: `ما معنى «لَا يَسْتَحْسِرُونَ» في وصف الملائكة المكرمين؟`,
+    options: [`لا يعيون ولا يتعبون من العبادة`, `لا ينطقون بالقول`, `لا ينزلون إلى الأرض`, `لا يرون البشر`],
+    correct: 0,
+    explain: `الحَسار هو التعب والإعياء، والملائكة يسبحون بلا تعب ولا فتور.`
+  },
+  {
+    pageRef: `الصفحة 3`,
+    tag: `لغة وتفسير`,
+    prompt: `المعنى اللغوي لقوله تعالى «رَتْقًا فَفَتَقْنَاهُمَا» في السماوات والأرض:`,
+    options: [`كانتا ملتصقتين ففصلهما الله (أو بالمطر والنبات)`, `كانتا مظلمتين فأنارهما القمر`, `كانتا صغيرتين فوسعهما الماء`, `كانتا صامتتين فأنطقهما`],
+    correct: 0,
+    explain: `الرتق الالتئام والالتصاق والفتق الفصل والشق.`
+  },
+  {
+    pageRef: `الصفحة 3`,
+    tag: `حكمة وابتلاء`,
+    prompt: `تقرر الآية «وَنَبْلُوكُم بِالشَّرِّ وَالْخَيْرِ فِتْنَةً» أن الاختبار الإلهي يقع:`,
+    options: [`بالنعمة والرخاء كما يقع بالشدة والبلاء`, `بالمرض والفقر فقط`, `في الآخرة بعد الحساب`, `على الأنبياء دون غيرهم`],
+    correct: 0,
+    explain: `الخير اختبار للشكر، والشر اختبار للصبر.`
+  },
+  {
+    pageRef: `الصفحة 4`,
+    tag: `لغة وبلاغة`,
+    prompt: `ما معنى قوله تعالى «نَنقُصُهَا مِنْ أَطْرَافِهَا» في تفسير القرطبي؟`,
+    options: [`فتح بلاد الكفر وتناقص سلطان الشرك وموت علمائهم`, `انحسار مياه الأنهار فقط`, `غرق السفن في البحار`, `انقطاع المطر عن مكة`],
+    correct: 0,
+    explain: `هو انتقاص سلطان الكفر بفتح ديارهم ودخولها في الإسلام.`
+  },
+  {
+    pageRef: `الصفحة 5`,
+    tag: `قراءات ونحو`,
+    prompt: `لماذا أنكر الزجاج زيادة الواو في «آتَيْنَا مُوسَىٰ وَهَارُونَ الْفُرْقَانَ وَضِيَاءً»؟`,
+    options: [`لأن الواو تأتي لمعنى العطف لا للزيادة`, `لأن الواو حرف جر`, `لأن الضياء اسم مرفوع`, `لأن التوراة نزلت بدون هارون`],
+    correct: 0,
+    explain: `أوضح أن الواو تعطف صفة الضياء والهداية على صفة الفرقان الفاصل بين الحق والباطل.`
+  },
+  {
+    pageRef: `الصفحة 6`,
+    tag: `عصمة الأنبياء`,
+    prompt: `لماذا جمع الله بين «بَرْدًا» و«سَلَامًا» في نجاة إبراهيم من النار؟`,
+    options: [`لئلا يؤذيه البرد الشديد لو أُمرت النار بالبرد وحده`, `لأن النار كانت في فصل الشتاء`, `لأن السلام اسم للمنجنيق`, `لأن الماء أحاط بالنار`],
+    correct: 0,
+    explain: `قال المفسرون: لو قال «برداً» ولم يقل «سلاماً» لأهلكه بردها.`
+  },
+  {
+    pageRef: `الصفحة 7`,
+    tag: `مسألة فقهية`,
+    prompt: `أوجب المالكية والشافعية الضمان في قصة حرث داود وسليمان إذا أتلفت الغنم الزرع:`,
+    options: [`ليلاً؛ لدلالة لفظ «نَفَشَتْ» على الرعي الليلي بلا راعٍ`, `نهاراً فقط`, `في فصل الصيف فقط`, `إذا كان صاحب الزرع مسافراً`],
+    correct: 0,
+    explain: `النفش هو رعي الماشية ليلاً، وعلى أهلها حفظها في الليل.`
+  },
+  {
+    pageRef: `الصفحة 8`,
+    tag: `تحقيق عقدي`,
+    prompt: `في قصة ذي النون: ما المعنى الصحيح لـ«فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ»؟`,
+    options: [`أن لن نُضيّق عليه ونحبسه`, `أن الله غير قادر عليه`, `أنه سينتصر على الحوت بيده`, `أنه سيرجع إلى قريته فوراً`],
+    correct: 0,
+    explain: `مشتق من القَدْر بمعنى التضييق لا من القدرة، تنزيهاً للنبي يونس.`
+  },
+  {
+    pageRef: `الصفحة 9`,
+    tag: `تفسير وأسباب النزول`,
+    prompt: `كيف تبرّئ الآيات الملائكة وعيسى عليهم السلام من دعوى دخولهم نار جهنم؟`,
+    options: [`بآية «إِنَّ الَّذِينَ سَبَقَتْ لَهُم مِّنَّا الْحُسْنَىٰ أُولَٰئِكَ عَنْهَا مُبْعَدُونَ»`, `بآية «وَمَا جَعَلْنَاهُمْ جَسَدًا»`, `بآية «نَنقُصُهَا مِنْ أَطْرَافِهَا»`, `بآية «وَإِسْمَاعِيلَ وَإِدْرِيسَ»`],
+    correct: 0,
+    explain: `جاءت الآية 101 صريحة في إبعاد الصالحين الذين عُبدوا بغير رضاهم.`
+  },
+  {
+    pageRef: `الصفحة 10`,
+    tag: `أحكام ومعاهدات`,
+    prompt: `ما الدلالة الفقهية لقوله تعالى «فَقُلْ آذَنتُكُمْ عَلَىٰ سَوَاءٍ»؟`,
+    options: [`وجوب إعلام العدو بنبذ العهد وإعلان الحرب دون غدر`, `الصلح الدائم بغير شروط`, `التخفي في القتال ليلاً`, `استئذان الجار عند البناء`],
+    correct: 0,
+    explain: `حتى يستوي الطرفان في العلم بالحال فلا يكون ثمة غدر.`
+  },
+  {
+    pageRef: `الصفحة 10`,
+    tag: `ختام السورة`,
+    prompt: `في قوله «وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ»، كيف شملت الرحمة غير المؤمنين في الدنيا؟`,
+    options: [`بتأخير عذاب الاستئصال العام عنهم في الدنيا`, `بإعفائهم من الحساب يوم القيامة`, `بإغنائهم جميعاً بالمال`, `بعدم بعثة رسل إليهم`],
+    correct: 0,
+    explain: `ذكر القرطبي أن بعثته صلى الله عليه وسلم أمان لأهل الأرض من عذاب الاستئصال العام الذي نزل بالأمم السابقة.`
+  }
+];
+
+/* Application State */
+let appState = {
+  currentView: `p1`,
+  memMode: `normal`,
+  tafsirTab: `all`,
+  memorizedPages: {},
+  pageQuizAnswers: {},
+  pageQuizSubmitted: {},
+  examAnswers: {},
+  examSubmitted: false,
+  examFilter: `all`,
+  revealedWords: {},
+  revealedAyahs: {}
+};
+
+let confettiAnimId = null;
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {
+    // Graceful silent fallback if host shim unavailable
+  }
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+        if (!appState.memorizedPages) appState.memorizedPages = {};
+        if (!appState.pageQuizAnswers) appState.pageQuizAnswers = {};
+        if (!appState.pageQuizSubmitted) appState.pageQuizSubmitted = {};
+        if (!appState.examAnswers) appState.examAnswers = {};
+        if (!appState.revealedWords) appState.revealedWords = {};
+        if (!appState.revealedAyahs) appState.revealedAyahs = {};
+      }
+    }
+  } catch (e) {
+    // Keep defaults
+  }
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+function selectView(viewId) {
+  appState.currentView = viewId;
+  persistState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function setMemMode(mode) {
+  appState.memMode = mode;
+  appState.revealedWords = {};
+  appState.revealedAyahs = {};
+  persistState();
+  renderMainStage();
+}
+
+function toggleWordReveal(key) {
+  appState.revealedWords[key] = !appState.revealedWords[key];
+  persistState();
+  renderMainStage();
+}
+
+function toggleAyahReveal(pageId, ayahNum) {
+  const key = `${pageId}_${ayahNum}`;
+  appState.revealedAyahs[key] = !appState.revealedAyahs[key];
+  persistState();
+  renderMainStage();
+}
+
+function revealAllCurrent() {
+  const page = SURAH_PAGES.find(p => p.id === appState.currentView);
+  if (!page) return;
+  page.ayahs.forEach(a => {
+    appState.revealedAyahs[`${page.id}_${a.n}`] = true;
+    const words = a.t.split(` `);
+    words.forEach((_, idx) => {
+      appState.revealedWords[`${page.id}_${a.n}_${idx}`] = true;
+    });
+  });
+  persistState();
+  renderMainStage();
+}
+
+function toggleMemorized(pageId) {
+  appState.memorizedPages[pageId] = !appState.memorizedPages[pageId];
+  persistState();
+  renderAll();
+  if (appState.memorizedPages[pageId]) {
+    launchCelebrationBurst(35);
+  }
+}
+
+function setTafsirTab(tab) {
+  appState.tafsirTab = tab;
+  persistState();
+  renderMainStage();
+}
+
+function answerPageMcq(pageId, qIdx, optIdx) {
+  if (!appState.pageQuizAnswers[pageId]) appState.pageQuizAnswers[pageId] = {};
+  appState.pageQuizAnswers[pageId][qIdx] = optIdx;
+  appState.pageQuizSubmitted[pageId] = false;
+  persistState();
+  renderMainStage();
+}
+
+function updatePageFill(pageId, qIdx, val) {
+  if (!appState.pageQuizAnswers[pageId]) appState.pageQuizAnswers[pageId] = {};
+  appState.pageQuizAnswers[pageId][qIdx] = val;
+  persistState();
+}
+
+function normalizeArabic(str) {
+  if (!str) return ``;
+  return String(str)
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, ``)
+    .replace(/[أإآ]/g, `ا`)
+    .replace(/ى/g, `ي`)
+    .replace(/ة/g, `ه`)
+    .trim();
+}
+
+function isPageQuestionCorrect(page, qIdx) {
+  const q = page.quiz[qIdx];
+  const ans = appState.pageQuizAnswers[page.id] ? appState.pageQuizAnswers[page.id][qIdx] : undefined;
+  if (q.type === `mcq`) {
+    return ans === q.correct;
+  }
+  if (q.type === `fill`) {
+    if (!ans) return false;
+    const norm = normalizeArabic(ans);
+    return q.acceptable.some(acc => normalizeArabic(acc) === norm);
+  }
+  return false;
+}
+
+function submitPageQuiz(pageId) {
+  const page = SURAH_PAGES.find(p => p.id === pageId);
+  if (!page) return;
+  appState.pageQuizSubmitted[pageId] = true;
+  persistState();
+  renderAll();
+
+  let score = 0;
+  page.quiz.forEach((_, idx) => {
+    if (isPageQuestionCorrect(page, idx)) score++;
+  });
+  if (score === page.quiz.length) {
+    launchCelebrationBurst(70);
+  } else if (score >= 2) {
+    launchCelebrationBurst(30);
+  }
+}
+
+function resetPageQuiz(pageId) {
+  appState.pageQuizAnswers[pageId] = {};
+  appState.pageQuizSubmitted[pageId] = false;
+  persistState();
+  renderAll();
+}
+
+function answerExamMcq(qIdx, optIdx) {
+  appState.examAnswers[qIdx] = optIdx;
+  appState.examSubmitted = false;
+  persistState();
+  renderMainStage();
+}
+
+function setExamFilter(val) {
+  appState.examFilter = val;
+  persistState();
+  renderMainStage();
+}
+
+function submitFinalExam() {
+  appState.examSubmitted = true;
+  persistState();
+  renderAll();
+  const score = computeExamScore();
+  const pct = Math.round((score / FINAL_EXAM_QUESTIONS.length) * 100);
+  if (pct >= 80) {
+    launchCelebrationBurst(120);
+  }
+}
+
+function resetFinalExam() {
+  appState.examAnswers = {};
+  appState.examSubmitted = false;
+  persistState();
+  renderAll();
+}
+
+function computeExamScore() {
+  let s = 0;
+  FINAL_EXAM_QUESTIONS.forEach((q, idx) => {
+    if (appState.examAnswers[idx] === q.correct) s++;
+  });
+  return s;
+}
+
+function computePageScore(page) {
+  if (!appState.pageQuizSubmitted[page.id]) return null;
+  let s = 0;
+  page.quiz.forEach((_, idx) => {
+    if (isPageQuestionCorrect(page, idx)) s++;
+  });
+  return s;
+}
+
+function getOverallStats() {
+  let pagesDone = 0;
+  let ayahsMem = 0;
+  SURAH_PAGES.forEach(p => {
+    const isMem = !!appState.memorizedPages[p.id];
+    const qScore = computePageScore(p);
+    if (isMem || (qScore !== null && qScore >= 2)) {
+      pagesDone++;
+    }
+    if (isMem) {
+      ayahsMem += p.ayahs.length;
+    }
+  });
+  const examScore = appState.examSubmitted ? Math.round((computeExamScore() / FINAL_EXAM_QUESTIONS.length) * 100) : null;
+  return { pagesDone, ayahsMem, examScore };
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>اضغط مجدداً للتأكيد</span>`;
+    if (window.lucide) window.lucide.createIcons();
+    const msg = document.getElementById(`sidebar-status-msg`);
+    if (msg) msg.textContent = `سيتم مسح جميع نقاط الحفظ والاختبارات.`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  appState = {
+    currentView: `p1`,
+    memMode: `normal`,
+    tafsirTab: `all`,
+    memorizedPages: {},
+    pageQuizAnswers: {},
+    pageQuizSubmitted: {},
+    examAnswers: {},
+    examSubmitted: false,
+    examFilter: `all`,
+    revealedWords: {},
+    revealedAyahs: {}
+  };
+  persistState();
+  renderAll();
+  const msg = document.getElementById(`sidebar-status-msg`);
+  if (msg) msg.textContent = `تمت إعادة الضبط بنجاح.`;
+}
+
+function buildShareText(scopeLabel, scoreVal, totalVal) {
+  const pct = Math.round((scoreVal / totalVal) * 100);
+  const stats = getOverallStats();
+  const tier = pct >= 85 ? `وسام التميز والإتقان` : (pct >= 65 ? `إنجاز طيب ومتقدم` : `بداية موفقة للمراجعة`);
+  return `بطاقة إنجاز — مدارسة سورة الأنبياء (تفسير القرطبي)\n` +
+    `المستوى: ${tier}\n` +
+    `القسم: ${scopeLabel}\n` +
+    `النتيجة: ${scoreVal} من ${totalVal} (${pct}%)\n` +
+    `إجمالي المحفوظ: ${stats.ayahsMem} / 112 آية (${stats.pagesDone} / 10 صفحات)\n` +
+    `«لَقَدْ أَنزَلْنَا إِلَيْكُمْ كِتَابًا فِيهِ ذِكْرُكُمْ»`;
+}
+
+async function copyShareResult(scopeLabel, scoreVal, totalVal, toastId) {
+  const text = buildShareText(scopeLabel, scoreVal, totalVal);
+  const toastEl = document.getElementById(toastId);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      if (toastEl) toastEl.textContent = `تم نسخ بطاقة الإنجاز إلى الحافظة! يمكنك مشاركتها الآن.`;
+      return;
+    }
+  } catch (e) {
+    // Fallback below
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: text,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `surah-al-anbiya-achievement.txt`
+    });
+    if (toastEl) toastEl.textContent = `تم تنزيل بطاقة الإنجاز كملف نصي للمشاركة.`;
+  } else if (toastEl) {
+    toastEl.textContent = `انسخ النص من البطاقة أعلاه لمشاركته.`;
+  }
+}
+
+function downloadShareCard(scopeLabel, scoreVal, totalVal, toastId) {
+  const text = buildShareText(scopeLabel, scoreVal, totalVal);
+  const toastEl = document.getElementById(toastId);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: text,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `انجاز-سورة-الانبياء.txt`
+    });
+    if (toastEl) toastEl.textContent = `تم حفظ بطاقة الإنجاز بنجاح.`;
+  } else {
+    copyShareResult(scopeLabel, scoreVal, totalVal, toastId);
+  }
+}
+
+function exportProgressReport() {
+  const stats = getOverallStats();
+  let lines = [
+    `تقرير مدارسة وحفظ سورة الأنبياء — اعتماداً على تفسير الإمام القرطبي`,
+    `========================================================`,
+    `الصفحات المنجزة: ${stats.pagesDone} من 10`,
+    `الآيات المحفوظة: ${stats.ayahsMem} من 112`,
+    `نتيجة الاختبار الشامل: ${stats.examScore !== null ? stats.examScore + `%` : `لم يُؤدَّ بعد`}`,
+    ``
+  ];
+  SURAH_PAGES.forEach(p => {
+    const mem = appState.memorizedPages[p.id] ? `محفوظة` : `قيد المراجعة`;
+    const qs = computePageScore(p);
+    const qStr = qs !== null ? `${qs}/${p.quiz.length}` : `لم يُختبر`;
+    lines.push(`${p.title} (${p.range}) — الحفظ: ${mem} | التدريب: ${qStr}`);
+  });
+  const content = lines.join(`\n`);
+  const msg = document.getElementById(`sidebar-status-msg`);
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `تقرير-مدارسة-الانبياء.txt`
+    });
+    if (msg) msg.textContent = `تم تصدير تقرير المدارسة بنجاح.`;
+  } else if (msg) {
+    msg.textContent = `تم تجهيز التقرير (${stats.pagesDone}/10 صفحات).`;
+  }
+}
+
+/* Celebration Confetti Engine */
+function launchCelebrationBurst(particleCount) {
+  if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+    return;
+  }
+  const canvas = document.getElementById(`confetti-canvas`);
+  if (!canvas) return;
+  const ctx = canvas.getContext(`2d`);
+  if (!ctx) return;
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const palette = [`#1b5e43`, `#9c732d`, `#14213d`, `#e4f1ea`, `#f7eedc`];
+  const particles = [];
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 140,
+      w: 7 + Math.random() * 6,
+      h: 5 + Math.random() * 5,
+      vx: (Math.random() - 0.5) * 4,
+      vy: 2.5 + Math.random() * 4.5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.16,
+      color: palette[i % palette.length],
+      life: 0,
+      maxLife: 130 + Math.random() * 50
+    });
+  }
+
+  if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (let i = 0; i < particles.length; i++) {
+      const pt = particles[i];
+      pt.life++;
+      if (pt.life < pt.maxLife) {
+        alive = true;
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.04;
+        pt.rot += pt.vrot;
+        const alpha = Math.max(0, 1 - pt.life / pt.maxLife);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(-pt.w / 2, -pt.h / 2, pt.w, pt.h);
+        ctx.restore();
+      }
+    }
+    if (alive) {
+      confettiAnimId = requestAnimationFrame(step);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiAnimId = null;
+    }
+  }
+  confettiAnimId = requestAnimationFrame(step);
+}
+
+/* Rendering */
+function renderAll() {
+  renderStats();
+  renderSidebarAndMobileNav();
+  renderMainStage();
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function renderStats() {
+  const stats = getOverallStats();
+  const elPages = document.getElementById(`stat-pages-done`);
+  const elAyahs = document.getElementById(`stat-ayahs-mem`);
+  const elExam = document.getElementById(`stat-exam-score`);
+  const elFill = document.getElementById(`overall-progress-fill`);
+  const elWrap = document.getElementById(`overall-progress-wrap`);
+  const elPct = document.getElementById(`sidebar-pct-label`);
+
+  if (elPages) elPages.textContent = `${stats.pagesDone} / 10`;
+  if (elAyahs) elAyahs.textContent = `${stats.ayahsMem} / 112`;
+  if (elExam) elExam.textContent = stats.examScore !== null ? `${stats.examScore}%` : `—`;
+
+  const pct = Math.round((stats.pagesDone / 10) * 100);
+  if (elFill) elFill.style.width = `${pct}%`;
+  if (elWrap) elWrap.setAttribute(`aria-valuenow`, String(pct));
+  if (elPct) elPct.textContent = `${pct}%`;
+}
+
+function renderSidebarAndMobileNav() {
+  const navList = document.getElementById(`sidebar-nav-list`);
+  const mobileSel = document.getElementById(`mobile-page-select`);
+  if (!navList || !mobileSel) return;
+
+  let navHtml = ``;
+  let optHtml = ``;
+
+  SURAH_PAGES.forEach(p => {
+    const isActive = appState.currentView === p.id;
+    const isMem = !!appState.memorizedPages[p.id];
+    const qScore = computePageScore(p);
+    const isDone = isMem || (qScore !== null && qScore >= 2);
+    const badgeText = isMem ? `حُفظت` : (qScore !== null ? `${qScore}/${p.quiz.length}` : `${p.num}`);
+
+    navHtml += `
+      <button type="button" class="page-nav-btn ${isActive ? `is-active` : ``}" onclick="selectView('${p.id}')">
+        <span class="nav-meta">
+          <span class="nav-title">${p.num}. ${p.title.replace(/^الصفحة \d+: /, ``)}</span>
+          <span class="nav-range">${p.range}</span>
+        </span>
+        <span class="nav-badge ${isDone ? `is-done` : ``}">${badgeText}</span>
+      </button>
+    `;
+
+    optHtml += `<option value="${p.id}" ${isActive ? `selected` : ``}>${p.title} (${p.range})</option>`;
+  });
+
+  const examActive = appState.currentView === `exam`;
+  const examScore = appState.examSubmitted ? `${Math.round((computeExamScore() / FINAL_EXAM_QUESTIONS.length) * 100)}%` : `14 سؤالاً`;
+  navHtml += `
+    <button type="button" class="page-nav-btn is-exam ${examActive ? `is-active` : ``}" onclick="selectView('exam')">
+      <span class="nav-meta">
+        <span class="nav-title">الاختبار النهائي الشامل</span>
+        <span class="nav-range">تغطية السورة كاملة (1–112)</span>
+      </span>
+      <span class="nav-badge ${appState.examSubmitted ? `is-done` : ``}">${examScore}</span>
+    </button>
+  `;
+  optHtml += `<option value="exam" ${examActive ? `selected` : ``}>الاختبار النهائي الشامل (السورة كاملة)</option>`;
+
+  navList.innerHTML = navHtml;
+  mobileSel.innerHTML = optHtml;
+}
+
+function renderMainStage() {
+  const stage = document.getElementById(`main-stage`);
+  if (!stage) return;
+
+  if (appState.currentView === `exam`) {
+    stage.innerHTML = buildFinalExamHtml();
+    return;
+  }
+
+  const page = SURAH_PAGES.find(p => p.id === appState.currentView) || SURAH_PAGES[0];
+  stage.innerHTML = buildPageViewHtml(page);
+}
+
+function buildAyahsHtml(page) {
+  let html = page.num === 1 ? `<div class="basmala-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : ``;
+
+  page.ayahs.forEach(a => {
+    const ayahKey = `${page.id}_${a.n}`;
+    const isAyahRevealed = !!appState.revealedAyahs[ayahKey];
+    const ayahHideClass = (appState.memMode === `hide-ayahs` && !isAyahRevealed) ? `is-ayah-hidden` : (appState.memMode === `hide-ayahs` && isAyahRevealed ? `is-ayah-hidden is-ayah-revealed` : ``);
+
+    const words = a.t.split(` `);
+    let wordsHtml = ``;
+    words.forEach((w, wIdx) => {
+      const wKey = `${page.id}_${a.n}_${wIdx}`;
+      const isRevealed = !!appState.revealedWords[wKey];
+      const shouldHide =
+        (appState.memMode === `hide-some` && wIdx % 3 === 1) ||
+        (appState.memMode === `hide-last` && wIdx >= Math.max(1, words.length - 2));
+
+      if (shouldHide) {
+        wordsHtml += `<span class="ayah-word is-hidden ${isRevealed ? `is-revealed` : ``}" onclick="toggleWordReveal('${wKey}')" title="اضغط لإظهار الكلمة">${w}</span> `;
+      } else {
+        wordsHtml += `<span class="ayah-word">${w}</span> `;
+      }
+    });
+
+    const clickAttr = appState.memMode === `hide-ayahs` ? `onclick="toggleAyahReveal('${page.id}', ${a.n})"` : ``;
+    html += `<span class="ayah-item ${ayahHideClass}" ${clickAttr}><span class="ayah-text-span">${wordsHtml.trim()}</span><span class="ayah-marker" title="الآية ${a.n}">${a.n}</span></span> `;
+  });
+  return html;
+}
+
+function buildPageViewHtml(page) {
+  const isMem = !!appState.memorizedPages[page.id];
+  const prevPage = page.num > 1 ? `p${page.num - 1}` : null;
+  const nextPage = page.num < 10 ? `p${page.num + 1}` : `exam`;
+
+  const modeButtons = [
+    { id: `normal`, label: `تلاوة كاملة` },
+    { id: `hide-some`, label: `إخفاء كلمات متفرقة` },
+    { id: `hide-last`, label: `إخفاء أواخر الآيات` },
+    { id: `hide-ayahs`, label: `تسميع الآيات كاملة` }
+  ].map(m => `<button type="button" class="mode-pill ${appState.memMode === m.id ? `is-active` : ``}" onclick="setMemMode('${m.id}')">${m.label}</button>`).join(``);
+
+  const tafsirTabs = [
+    { id: `all`, label: `عرض الجوانب الخمسة`, icon: `layers` },
+    { id: `overall`, label: `المعنى الإجمالي`, icon: `book-open` },
+    { id: `fiqh`, label: `المسائل والأحكام`, icon: `scale` },
+    { id: `causes`, label: `أسباب النزول والقصص`, icon: `scroll-text` },
+    { id: `linguistics`, label: `اللطائف والقراءات`, icon: `languages` },
+    { id: `summary`, label: `الخلاصة والترجيح`, icon: `check-circle-2` }
+  ].map(t => `<button type="button" class="tafsir-tab-btn ${appState.tafsirTab === t.id ? `is-active` : ``}" onclick="setTafsirTab('${t.id}')"><i data-lucide="${t.icon}" aria-hidden="true"></i><span>${t.label}</span></button>`).join(``);
+
+  const showTab = (k) => appState.tafsirTab === `all` || appState.tafsirTab === k;
+
+  const qAnswers = appState.pageQuizAnswers[page.id] || {};
+  const isSubmitted = !!appState.pageQuizSubmitted[page.id];
+  let pageScore = 0;
+  if (isSubmitted) {
+    page.quiz.forEach((_, idx) => {
+      if (isPageQuestionCorrect(page, idx)) pageScore++;
+    });
+  }
+
+  let questionsHtml = ``;
+  page.quiz.forEach((q, idx) => {
+    const userAns = qAnswers[idx];
+    const isOk = isSubmitted && isPageQuestionCorrect(page, idx);
+    if (q.type === `mcq`) {
+      const optsHtml = q.options.map((opt, oIdx) => {
+        let cls = ``;
+        if (isSubmitted) {
+          if (oIdx === q.correct) cls = `is-correct`;
+          else if (userAns === oIdx) cls = `is-wrong`;
+        } else if (userAns === oIdx) {
+          cls = `is-correct`;
+        }
+        return `<button type="button" class="q-opt-btn ${cls}" onclick="answerPageMcq('${page.id}', ${idx}, ${oIdx})">${opt}</button>`;
+      }).join(``);
+
+      questionsHtml += `
+        <div class="q-item">
+          <span class="q-type-tag">${q.tag}</span>
+          <p class="q-prompt">${idx + 1}. ${q.prompt}</p>
+          <div class="q-options">${optsHtml}</div>
+          <div class="q-feedback ${isSubmitted ? `is-visible ${isOk ? `is-ok` : `is-err`}` : ``}">
+            ${isOk ? `أحسنت! إجابة صحيحة — ` : `راجع الإجابة — `}${q.explain}
+          </div>
+        </div>
+      `;
+    } else {
+      const inputId = `fill_${page.id}_${idx}`;
+      const val = userAns || ``;
+      questionsHtml += `
+        <div class="q-item">
+          <span class="q-type-tag">${q.tag}</span>
+          <p class="q-prompt">${idx + 1}. ${q.prompt}</p>
+          <div class="fill-row">
+            <div class="fill-field">
+              <label for="${inputId}" class="fill-label">اكتب الكلمة القرآنية الناقصة (مع التشكيل أو بدونه):</label>
+              <input id="${inputId}" type="text" class="fill-input" value="${val}" oninput="updatePageFill('${page.id}', ${idx}, this.value)">
+            </div>
+          </div>
+          <div class="q-feedback ${isSubmitted ? `is-visible ${isOk ? `is-ok` : `is-err`}` : ``}">
+            ${isOk ? `ممتاز! الحفظ متقن — ` : `الكلمة الصحيحة: «${q.answer}» — `}${q.explain}
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  const resultHtml = isSubmitted ? buildResultBanner(page.title, pageScore, page.quiz.length, `page-toast-${page.id}`) : ``;
+
+  return `
+    <section class="stage-header">
+      <div class="stage-title-group">
+        <div class="stage-kicker">
+          <i data-lucide="bookmark" aria-hidden="true"></i>
+          <span>${page.range}</span>
+        </div>
+        <h2>${page.title}</h2>
+        <p class="stage-subtitle">${page.theme}</p>
+      </div>
+      <div class="stage-actions">
+        <button type="button" class="btn ${isMem ? `btn-primary is-toggled` : `btn-secondary`}" onclick="toggleMemorized('${page.id}')">
+          <i data-lucide="${isMem ? `check-circle-2` : `circle`}" aria-hidden="true"></i>
+          <span>${isMem ? `تم إتقان حفظ الصفحة` : `تحديد الصفحة كمحفوظة`}</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="mushaf-card" aria-label="عرض الآيات وأدوات الحفظ">
+      <div class="mushaf-toolbar">
+        <div class="mushaf-modes" role="group" aria-label="أوضاع الحفظ والمراجعة">
+          ${modeButtons}
+        </div>
+        ${appState.memMode !== `normal` ? `
+          <button type="button" class="btn btn-secondary" onclick="revealAllCurrent()">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span>كشف جميع المخفي</span>
+          </button>
+        ` : ``}
+      </div>
+      <div class="mushaf-body" dir="rtl">${buildAyahsHtml(page)}</div>
+      <div class="mem-hint">
+        <span>${appState.memMode === `normal` ? `اقرأ الآيات بتدبر ثم اختر أحد أوضاع الإخفاء لاختبار حفظك ذاتياً.` : `اضغط على أي موضع مخفي للكشف عن الكلمة أو الآية والتحقق من حفظك.`}</span>
+        <span>عدد الآيات في هذه الصفحة: ${page.ayahs.length}</span>
+      </div>
+    </section>
+
+    <div class="ornament-rule">◆ التفسير والتحليل عند الإمام القرطبي ◆</div>
+
+    <section class="tafsir-section" aria-label="التفسير التفصيلي وفق الجامع لأحكام القرآن">
+      <div class="tafsir-tabs" role="tablist" aria-label="جوانب التفسير">
+        ${tafsirTabs}
+      </div>
+      <div class="tafsir-grid">
+        ${showTab(`overall`) ? `
+          <article class="arch-card is-featured">
+            <div class="arch-card-head">
+              <span class="arch-badge"><i data-lucide="book-open" aria-hidden="true"></i></span>
+              <h3>المعنى الإجمالي للآيات</h3>
+            </div>
+            <p>${page.tafsir.overall}</p>
+          </article>
+        ` : ``}
+
+        ${showTab(`fiqh`) ? `
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="arch-badge"><i data-lucide="scale" aria-hidden="true"></i></span>
+              <h3>المسائل والأحكام الفقهية ومذهب القرطبي</h3>
+            </div>
+            <ul>${page.tafsir.fiqh.map(item => `<li>${item}</li>`).join(``)}</ul>
+          </article>
+        ` : ``}
+
+        ${showTab(`causes`) ? `
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="arch-badge"><i data-lucide="scroll-text" aria-hidden="true"></i></span>
+              <h3>أسباب النزول والقصص والآثار</h3>
+            </div>
+            <p>${page.tafsir.causes}</p>
+          </article>
+        ` : ``}
+
+        ${showTab(`linguistics`) ? `
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <span class="arch-badge"><i data-lucide="languages" aria-hidden="true"></i></span>
+              <h3>اللطائف اللغوية ونكات الإعراب والقراءات</h3>
+            </div>
+            <ul>${page.tafsir.linguistics.map(item => `<li>${item}</li>`).join(``)}</ul>
+          </article>
+        ` : ``}
+
+        ${showTab(`summary`) ? `
+          <article class="arch-card is-gold">
+            <div class="arch-card-head">
+              <span class="arch-badge"><i data-lucide="check-circle-2" aria-hidden="true"></i></span>
+              <h3>الخلاصة والترجيح عند القرطبي</h3>
+            </div>
+            <p>${page.tafsir.summary}</p>
+          </article>
+        ` : ``}
+      </div>
+    </section>
+
+    <section class="quiz-card" aria-label="تدريب الصفحة التفاعلي">
+      <div class="quiz-header">
+        <h3>تدريبات تثبيت الحفظ والفهم — الصفحة ${page.num}</h3>
+        <span class="quiz-score-pill">${isSubmitted ? `النتيجة: ${pageScore} / ${page.quiz.length}` : `${page.quiz.length} أسئلة تفاعلية`}</span>
+      </div>
+      <div class="q-list">${questionsHtml}</div>
+      <div class="quiz-footer">
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="submitPageQuiz('${page.id}')">
+            <i data-lucide="check-square" aria-hidden="true"></i>
+            <span>تصحيح الإجابات وعرض النتيجة</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetPageQuiz('${page.id}')">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>إعادة المحاولة</span>
+          </button>
+        </div>
+      </div>
+      ${resultHtml}
+    </section>
+
+    <nav class="stepper-bar" aria-label="التنقل بين الصفحات">
+      <button type="button" class="btn btn-secondary" ${!prevPage ? `disabled` : ``} onclick="${prevPage ? `selectView('${prevPage}')` : ``}">
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+        <span>الصفحة السابقة</span>
+      </button>
+      <span style="font-weight:700; color:var(--on-surface-variant);">صفحة ${page.num} من 10</span>
+      <button type="button" class="btn btn-navy" onclick="selectView('${nextPage}')">
+        <span>${nextPage === `exam` ? `الانتقال للاختبار النهائي الشامل` : `الصفحة التالية`}</span>
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+      </button>
+    </nav>
+  `;
+}
+
+function buildResultBanner(scopeLabel, score, total, toastId) {
+  const pct = Math.round((score / total) * 100);
+  const isHigh = pct >= 80;
+  const stats = getOverallStats();
+
+  const tierTitle = isHigh
+    ? `تألق وإتقان مبارك!`
+    : (pct >= 50 ? `خطوة طيبة نحو الإتقان` : `بداية مشجعة — واصل المراجعة`);
+
+  const encouragement = isHigh
+    ? `ما شاء الله! استيعابك للآيات ومسائل الإمام القرطبي ممتاز ومُفرح. ثبت الله حفظك ونفعك بما تعلمت من كتابه العزيز.`
+    : `جهد مقدَّر وخطوة جميلة في رحاب سورة الأنبياء! لا تتردد في مراجعة مواضع التفسير وإعادة المحاولة لتثبيت الحفظ والفهم بأعلى درجة.`;
+
+  return `
+    <div class="result-panel is-visible ${isHigh ? `` : `is-mid`}" role="region" aria-live="polite">
+      <div class="result-tier-badge">
+        <i data-lucide="${isHigh ? `award` : `sparkles`}" aria-hidden="true"></i>
+        <span>${tierTitle}</span>
+      </div>
+      <div class="result-score-big">${score} / ${total} (${pct}%)</div>
+      <p class="result-msg">${encouragement}</p>
+
+      <div class="share-card-preview">
+        <div class="share-card-top">
+          <span>بطاقة إنجاز المدارسة</span>
+          <span>سورة الأنبياء — تفسير القرطبي</span>
+        </div>
+        <div style="font-family:var(--font-headline); font-size:1.25rem; font-weight:700; margin-bottom:var(--space-xs);">${scopeLabel}</div>
+        <div style="font-size:0.95rem; opacity:0.95;">النتيجة المحققة: <strong>${pct}%</strong> (${score} من ${total}) • المحفوظ: ${stats.ayahsMem} / 112 آية</div>
+      </div>
+
+      <div class="share-actions">
+        <button type="button" class="btn btn-gold" onclick="copyShareResult('${scopeLabel}', ${score}, ${total}, '${toastId}')">
+          <i data-lucide="copy" aria-hidden="true"></i>
+          <span>نسخ بطاقة الإنجاز للمشاركة</span>
+        </button>
+        <button type="button" class="btn btn-navy" onclick="downloadShareCard('${scopeLabel}', ${score}, ${total}, '${toastId}')">
+          <i data-lucide="share-2" aria-hidden="true"></i>
+          <span>حفظ البطاقة كملف</span>
+        </button>
+      </div>
+      <div id="${toastId}" class="inline-toast" aria-live="polite"></div>
+    </div>
+  `;
+}
+
+function buildFinalExamHtml() {
+  const filterVal = appState.examFilter || `all`;
+  const filteredIndices = FINAL_EXAM_QUESTIONS
+    .map((q, idx) => ({ q, idx }))
+    .filter(item => filterVal === `all` || item.q.tag.includes(filterVal));
+
+  const answeredCount = Object.keys(appState.examAnswers).length;
+  const totalCount = FINAL_EXAM_QUESTIONS.length;
+  const score = computeExamScore();
+
+  let qHtml = ``;
+  filteredIndices.forEach(({ q, idx }) => {
+    const userAns = appState.examAnswers[idx];
+    const isOk = appState.examSubmitted && userAns === q.correct;
+
+    const optsHtml = q.options.map((opt, oIdx) => {
+      let cls = ``;
+      if (appState.examSubmitted) {
+        if (oIdx === q.correct) cls = `is-correct`;
+        else if (userAns === oIdx) cls = `is-wrong`;
+      } else if (userAns === oIdx) {
+        cls = `is-correct`;
+      }
+      return `<button type="button" class="q-opt-btn ${cls}" onclick="answerExamMcq(${idx}, ${oIdx})">${opt}</button>`;
+    }).join(``);
+
+    qHtml += `
+      <div class="q-item">
+        <span class="q-type-tag">${q.pageRef} — ${q.tag}</span>
+        <p class="q-prompt">${idx + 1}. ${q.prompt}</p>
+        <div class="q-options">${optsHtml}</div>
+        <div class="q-feedback ${appState.examSubmitted ? `is-visible ${isOk ? `is-ok` : `is-err`}` : ``}">
+          ${isOk ? `أحسنت! إجابة دقيقة — ` : `الإجابة الصحيحة هي: «${q.options[q.correct]}» — `}${q.explain}
+        </div>
+      </div>
+    `;
+  });
+
+  const resultHtml = appState.examSubmitted
+    ? buildResultBanner(`الاختبار النهائي الشامل لسورة الأنبياء`, score, totalCount, `exam-share-toast`)
+    : ``;
+
+  return `
+    <section class="stage-header">
+      <div class="stage-title-group">
+        <div class="stage-kicker">
+          <i data-lucide="graduation-cap" aria-hidden="true"></i>
+          <span>التقويم الختامي — السورة كاملة</span>
+        </div>
+        <h2>الاختبار النهائي الشامل لسورة الأنبياء</h2>
+        <p class="stage-subtitle">اختبار جامع يغطي الصفحات العشر كاملة: الحفظ، المسائل الفقهية عند القرطبي، أسباب النزول، واللطائف اللغوية والعقدية.</p>
+      </div>
+      <div class="stage-actions">
+        <span class="quiz-score-pill">تمت الإجابة على ${answeredCount} / ${totalCount}</span>
+      </div>
+    </section>
+
+    <section class="quiz-card">
+      <div class="exam-filters">
+        <div class="exam-input-group">
+          <label for="exam-filter-select" class="fill-label">تصفية أسئلة الاختبار حسب المحور العلمي:</label>
+          <select id="exam-filter-select" class="mobile-page-select" onchange="setExamFilter(this.value)">
+            <option value="all" ${filterVal === `all` ? `selected` : ``}>جميع المحاور (14 سؤالاً شاملاً)</option>
+            <option value="فقه" ${filterVal === `فقه` ? `selected` : ``}>المسائل الفقهية والأحكام</option>
+            <option value="لغة" ${filterVal === `لغة` ? `selected` : ``}>اللطائف اللغوية والقراءات</option>
+            <option value="نزول" ${filterVal === `نزول` ? `selected` : ``}>أسباب النزول والقصص</option>
+            <option value="عقد" ${filterVal === `عقد` ? `selected` : ``}>العقيدة والبرهان</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="q-list">${qHtml}</div>
+
+      <div class="quiz-footer">
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="submitFinalExam()">
+            <i data-lucide="award" aria-hidden="true"></i>
+            <span>اعتماد الاختبار الشامل وإظهار التقدير</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetFinalExam()">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>إعادة الاختبار الشامل</span>
+          </button>
+        </div>
+      </div>
+
+      ${resultHtml}
+    </section>
+
+    <nav class="stepper-bar" aria-label="العودة إلى المدارسة">
+      <button type="button" class="btn btn-secondary" onclick="selectView('p10')">
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+        <span>العودة إلى الصفحة 10</span>
+      </button>
+      <button type="button" class="btn btn-navy" onclick="selectView('p1')">
+        <span>بدء المدارسة من الصفحة 1</span>
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+      </button>
+    </nav>
+  `;
+}
+
+initApp();
+</script>
+</body>
+</html>
